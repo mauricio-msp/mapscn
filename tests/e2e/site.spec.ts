@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { chooseEngine, ready, settled, stubTiles } from './helpers'
+import { chooseEngine, ready, stubTiles } from './helpers'
 
 const docs = readdirSync('src/content/docs', { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.mdx') && !file.endsWith('.pt.mdx'))
@@ -40,12 +40,11 @@ test.beforeEach(({ page }) => stubTiles(page))
 for (const path of pages) {
   test(`${path} has no axe violations in light and dark`, async ({ page }) => {
     for (const colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme })
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       await page.goto(path)
       await scrollThrough(page)
       await expect(page.locator('[data-slot=map-loading]')).toHaveCount(0)
       await page.waitForTimeout(700)
-      await settled(page)
 
       const { violations } = await new AxeBuilder({ page }).analyze()
 

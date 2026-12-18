@@ -1,13 +1,14 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-import { open, readViewport, ready, region, settled } from './helpers'
+import { open, readViewport, ready, region } from './helpers'
 
 const ENGINES = ['maplibre', 'leaflet']
 
 for (const engine of ENGINES) {
   test.describe(engine, () => {
     test('has no axe violations in light and dark', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await open(page, engine)
 
       const attribution = page.locator('.maplibregl-ctrl-attrib, .leaflet-control-attribution')
@@ -19,7 +20,6 @@ for (const engine of ENGINES) {
           'text-decoration-line',
           'underline',
         )
-        await settled(page)
 
         const { violations } = await new AxeBuilder({ page }).analyze()
 

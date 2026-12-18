@@ -56,16 +56,6 @@ export async function ready(page: Page, engine: string, timeout = 10_000) {
   await expect(page.locator('[data-slot=map-loading]')).toHaveCount(0, { timeout })
 }
 
-export const settled = (page: Page) =>
-  page.waitForFunction(() =>
-    [...document.querySelectorAll('[data-slot=map]')]
-      .flatMap((map) => map.getAnimations({ subtree: true }))
-      .every(
-        ({ playState, effect }) =>
-          playState !== 'running' || effect?.getTiming().iterations === Infinity,
-      ),
-  )
-
 export const region = (page: Page) => page.getByRole('region', { name: 'Delivery route' })
 
 export async function readViewport(page: Page) {
