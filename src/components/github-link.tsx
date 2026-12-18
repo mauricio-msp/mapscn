@@ -26,7 +26,7 @@ export async function GitHubLink({ className }: { className?: string }) {
       <span className="sr-only">GitHub</span>
 
       {stars !== null && (
-        <span className="inline-flex items-center gap-1 tabular-nums md:max-lg:hidden">
+        <span className="inline-flex items-center gap-1 tabular-nums">
           <Star aria-hidden className="size-3.5 fill-(--logo-mid) text-(--logo-mid)" />
           {compact.format(stars)}
           <span className="sr-only">{t('stars')}</span>

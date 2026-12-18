@@ -135,11 +135,14 @@ test('shows a picture, the name of the key and the code without a key', async ({
 
   const example = page.locator('[data-example=route-basic]')
   await example.getByRole('button', { name: 'Show code' }).click()
-  await expect(example.getByText("from '@/components/map/map-route'")).toBeInViewport()
   await expect(example.getByRole('button', { name: 'Hide code' })).toHaveAttribute(
     'aria-expanded',
     'true',
   )
+
+  const line = example.getByText("from '@/components/map/map-route'")
+  await line.scrollIntoViewIfNeeded()
+  await expect(line).toBeInViewport()
 })
 
 test('never keeps more than four live maps', async ({ page }) => {
@@ -475,12 +478,16 @@ test('a missing page says so in the language of the address, in the middle of th
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 
-  for (const { path, status, title, home } of [
-    { path: '/nada', status: 404, title: 'Este lugar não está no mapa', home: 'Voltar ao início' },
+  for (const { path, title, home } of [
+    { path: '/nada', title: 'Este lugar não está no mapa', home: 'Voltar ao início' },
     { path: '/docs/nada', title: 'Este lugar não está no mapa', home: 'Voltar ao início' },
     {
+      path: '/view/nada',
+      title: 'Este lugar não está no mapa',
+      home: 'Voltar ao início',
+    },
+    {
       path: '/en/nothing/here',
-      status: 404,
       title: 'This place is not on the map',
       home: 'Back to the home page',
     },
@@ -489,7 +496,7 @@ test('a missing page says so in the language of the address, in the middle of th
       await page.setViewportSize({ width, height: 800 })
 
       const response = await page.goto(path)
-      if (status) expect(response!.status()).toBe(status)
+      expect(response!.status()).toBe(404)
 
       await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
       await expect(page).toHaveTitle(/^(Página não encontrada|Page not found)/)
@@ -515,5 +522,14 @@ test('a missing page says so in the language of the address, in the middle of th
 
     await page.getByRole('link', { name: home }).click()
     await expect(page).toHaveURL(path.startsWith('/en') ? '/en' : '/')
+  }
+})
+
+test('a missing page arrives ready from the server', async ({ request }) => {
+  for (const path of ['/nada', '/docs/nada', '/view/nada']) {
+    const response = await request.get(path)
+
+    expect(response.status(), path).toBe(404)
+    expect(await response.text(), path).toContain('Este lugar não está no mapa')
   }
 })

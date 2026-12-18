@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from 'react'
+import { StrictMode, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
@@ -174,6 +174,44 @@ describe.each(engines.map((engine) => [engine.name, engine] as const))('Map on %
     expect(renders).not.toHaveBeenCalled()
     expect(onViewportChange).toHaveBeenCalledTimes(1)
     expect(onViewportChange.mock.calls[0][0].center[0]).toBeCloseTo(10, 4)
+  })
+
+  test('keeps its place when React applies a reported viewport after the gesture', async () => {
+    let map: MapInstance | null = null
+    let moved = false
+
+    const Probe = () => {
+      map = useMap()
+
+      return null
+    }
+
+    const Controlled = () => {
+      const [viewport, setViewport] = useState<Viewport>({ center: [0, 0], zoom: 4 })
+
+      const follow = (next: Viewport) => {
+        setViewport(next)
+
+        if (moved) return
+
+        moved = true
+        queueMicrotask(() => map!.setViewport({ center: [20, 0] }))
+      }
+
+      return (
+        <Map label="Test" engine={base} theme="light" viewport={viewport} onViewportChange={follow}>
+          <Probe />
+        </Map>
+      )
+    }
+
+    render(<Controlled />)
+    await ready()
+
+    map!.setViewport({ center: [10, 0] })
+    await expect.poll(() => moved).toBe(true)
+    await settle(300)
+    expect(map!.getViewport().center[0]).toBeCloseTo(20, 2)
   })
 
   test('gives the native map only to the active engine', async () => {

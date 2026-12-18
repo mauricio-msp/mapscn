@@ -24,16 +24,16 @@ export async function SiteHeader() {
             <Link
               key={href}
               href={href}
-              className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-3"
+              className="rounded-lg px-1.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-3"
             >
               {t(label)}
             </Link>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 md:max-lg:gap-1">
           <Search groups={searchGroups(locale, t)} />
-          <EngineSelect className="hidden md:flex" />
+          <EngineSelect className="hidden md:flex md:max-lg:w-32" />
           <GitHubLink className="hidden sm:inline-flex" />
           <LanguageSwitch className="hidden px-2 sm:inline-flex" />
           <ThemeToggle />

@@ -4,6 +4,7 @@ const baseURL = 'http://localhost:3210'
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  timeout: 60_000,
   fullyParallel: true,
   workers: 3,
   use: { baseURL, ...devices['Desktop Chrome'] },

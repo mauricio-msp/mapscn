@@ -125,6 +125,7 @@ export function Map({
   const [attempt, setAttempt] = useState(0)
   const [failure, setFailure] = useState<{ engine: MapEngine; attempt: number } | null>(null)
   const [mounted, setMounted] = useState<Mounted | null>(null)
+  const [settled, setSettled] = useState<string[]>([])
   const [creditsOpen, setCreditsOpen] = useState(true)
   const [hint, setHint] = useState<{ text: string; shown: boolean }>({ text: '', shown: false })
 
@@ -255,8 +256,10 @@ export function Map({
 
     const stopMoveEnd = map.onMoveEnd(() => {
       const last = keyOf(map.getViewport())
-      emitted.clear()
+      const past = [...emitted].filter((key) => key !== last)
+
       emitted.add(last)
+      if (past.length) setSettled(past)
     })
 
     const stopClick = map.onClick((at) => handlersRef.current.onClick?.(at))
@@ -293,6 +296,8 @@ export function Map({
 
     map.setViewport(next)
   }, [map, lng, lat, controlledZoom])
+
+  useEffect(() => settled.forEach((key) => emittedRef.current.delete(key)), [settled])
 
   const sort = useCallback(() => sortOverlays(anchorsRef.current), [])
 
