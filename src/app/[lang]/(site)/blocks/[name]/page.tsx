@@ -12,6 +12,7 @@ import { blockNames, blocks, type Block, type BlockName } from '@/lib/blocks'
 import { Link } from '@/components/link'
 import { alternatesOf } from '@/lib/i18n/config'
 import { getLocale, getTranslate } from '@/lib/i18n/server'
+import { missingMetadata } from '@/lib/missing-metadata'
 
 const find = (name: string) => blockNames.find((item): item is BlockName => item === name)
 
@@ -24,7 +25,7 @@ export async function generateMetadata({
 }: PageProps<'/[lang]/blocks/[name]'>): Promise<Metadata> {
   const name = find((await params).name)
 
-  if (!name) notFound()
+  if (!name) return missingMetadata()
 
   const t = await getTranslate()
   const { title, description } = blocks[name]

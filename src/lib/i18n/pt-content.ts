@@ -1,4 +1,11 @@
 export const ptContent: Record<string, string> = {
+  stars: 'estrelas',
+  'This place is not on the map': 'Este lugar não está no mapa',
+  'Page not found': 'Página não encontrada',
+  'The page does not exist or has moved to another address.':
+    'A página não existe ou mudou de endereço.',
+  'Back to the home page': 'Voltar ao início',
+  'Read the documentation': 'Ler a documentação',
   'one map API for React, four engines': 'uma API de mapas para React, quatro engines',
   'Map components for React with one API for MapLibre, Mapbox, Google Maps and Leaflet.':
     'Componentes de mapa para React com uma só API para MapLibre, Mapbox, Google Maps e Leaflet.',

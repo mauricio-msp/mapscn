@@ -8,6 +8,7 @@ import { docsNav, source } from '@/lib/source'
 import { Link } from '@/components/link'
 import { alternatesOf } from '@/lib/i18n/config'
 import { getLocale, getTranslate } from '@/lib/i18n/server'
+import { missingMetadata } from '@/lib/missing-metadata'
 
 export async function generateStaticParams() {
   return source.getPages(await getLocale()).map(({ slugs }) => ({ slug: slugs }))
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const locale = await getLocale()
   const page = source.getPage((await params).slug, locale)
 
-  if (!page) notFound()
+  if (!page) return missingMetadata()
 
   return {
     title: page.data.title,

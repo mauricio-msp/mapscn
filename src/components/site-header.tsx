@@ -1,4 +1,5 @@
 import { EngineSelect } from '@/components/engine-select'
+import { GitHubLink } from '@/components/github-link'
 import { HomeLink } from '@/components/home-link'
 import { MobileNav } from '@/components/mobile-nav'
 import { Search } from '@/components/search'
@@ -23,7 +24,7 @@ export async function SiteHeader() {
             <Link
               key={href}
               href={href}
-              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-3"
             >
               {t(label)}
             </Link>
@@ -33,9 +34,10 @@ export async function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <Search groups={searchGroups(locale, t)} />
           <EngineSelect className="hidden md:flex" />
+          <GitHubLink className="hidden sm:inline-flex" />
           <LanguageSwitch className="hidden px-2 sm:inline-flex" />
           <ThemeToggle />
-          <MobileNav groups={docsNav(locale)} />
+          <MobileNav groups={docsNav(locale)} github={<GitHubLink />} />
         </div>
       </div>
     </header>
