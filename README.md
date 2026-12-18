@@ -7,7 +7,7 @@
 
 **Map components for React. One API for MapLibre, Mapbox, Google Maps and Leaflet.**
 
-[Install](#install) | [Engines](#engines) | [Components](#components) | [Blocks](#blocks) | [Develop](#develop)
+[Site](https://mapscn.vercel.app/en) | [Documentation](https://mapscn.vercel.app/en/docs) | [Install](#install) | [Engines](#engines) | [Components](#components) | [Blocks](#blocks) | [Develop](#develop)
 
 [![CI](https://github.com/mauricio-msp/mapscn/actions/workflows/ci.yml/badge.svg)](https://github.com/mauricio-msp/mapscn/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-a21caf.svg)](LICENSE)
@@ -32,10 +32,10 @@
 
 ## Install
 
-You need React, Tailwind CSS v4 and shadcn/ui. Replace `YOUR-DOMAIN` with the address where the site is published, or with `http://localhost:3000` while it runs on your computer.
+You need React, Tailwind CSS v4 and shadcn/ui.
 
 ```bash
-npx shadcn@latest registry add "@mapscn=https://YOUR-DOMAIN/r/{name}.json"
+npx shadcn@latest registry add "@mapscn=https://mapscn.vercel.app/r/{name}.json"
 npx shadcn@latest add @mapscn/setup-maplibre
 ```
 
