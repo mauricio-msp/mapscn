@@ -100,7 +100,7 @@ for (const { name, ...viewport } of VIEWPORTS) {
 }
 
 test('the arrow keys choose a file of the block and Tab enters its code', async ({ page }) => {
-  await page.goto('/blocks/store-locator')
+  await page.goto('/en/blocks/store-locator')
 
   const files = page.getByRole('tablist', { name: 'Files' })
   await files.getByRole('tab').first().focus()

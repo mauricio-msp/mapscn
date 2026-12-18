@@ -1,12 +1,12 @@
 import { blockNames, blocks } from '@/lib/blocks'
+import { localize } from '@/lib/i18n/config'
 import { site } from '@/lib/site'
 import { docsNav, source } from '@/lib/source'
-import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 
 export function GET() {
-  const pages = new Map(source.getPages(DEFAULT_LOCALE).map((page) => [page.url, page]))
+  const pages = new Map(source.getPages('en').map((page) => [page.url, page]))
 
-  const groups = docsNav(DEFAULT_LOCALE).map(({ title, pages: items }) => {
+  const groups = docsNav('en').map(({ title, pages: items }) => {
     const lines = items.map(
       ({ title: name, url }) =>
         `- [${name}](${site.url}${url}): ${pages.get(url)?.data.description}`,
@@ -16,7 +16,8 @@ export function GET() {
   })
 
   const blockLines = blockNames.map(
-    (name) => `- [${blocks[name].title}](${site.url}/blocks/${name}): ${blocks[name].description}`,
+    (name) =>
+      `- [${blocks[name].title}](${site.url}${localize(`/blocks/${name}`, 'en')}): ${blocks[name].description}`,
   )
 
   const text = [

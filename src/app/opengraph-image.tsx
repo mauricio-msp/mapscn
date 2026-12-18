@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og'
 import { logoPaths } from '@/lib/logo-paths'
 import { site } from '@/lib/site'
 
-export const alt = `${site.name}: change the map engine, keep the components`
+export const alt = `${site.name}: troque a engine do mapa, mantenha os componentes`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -46,11 +46,11 @@ export default function OpenGraphImage() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         <div style={{ fontSize: 88, lineHeight: 1.05, letterSpacing: -4 }}>
-          Change the map engine, keep the components
+          Troque a engine do mapa, mantenha os componentes
         </div>
 
         <div style={{ fontSize: 34, color: '#a3a3a3' }}>
-          MapLibre, Mapbox, Google Maps and Leaflet
+          MapLibre, Mapbox, Google Maps e Leaflet
         </div>
       </div>
 

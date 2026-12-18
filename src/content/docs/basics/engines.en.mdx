@@ -1,0 +1,56 @@
+---
+title: Engines
+description: What each map library can do, what it costs and what its terms ask for.
+---
+
+## Support
+
+"Not run yet" means that the adapter is written against the types and the documentation of the library, but its tests have not run with a real key.
+
+<MatrixTable />
+
+## MapLibre
+
+Open source, with a BSD license and no key. The default basemap is [OpenFreeMap](https://openfreemap.org/), which is free without a request limit, also for commercial use. It has no uptime guarantee and can stop without notice, so read [Basemaps](/docs/guides/basemaps) before a launch.
+
+<EngineFile id="maplibre" />
+
+## Mapbox
+
+Version 2 and later need an active Mapbox account, as the [license](https://github.com/mapbox/mapbox-gl-js/blob/main/LICENSE.txt) says. You pay by map load: every time a map is created. Check the free amount on the [pricing page](https://www.mapbox.com/pricing). The [attribution and the logo](https://docs.mapbox.com/help/dive-deeper/attribution/) must stay visible.
+
+<EngineFile id="mapbox" />
+
+## Google Maps
+
+Needs a key. You pay by map load above a free monthly amount, listed on the [price list](https://developers.google.com/maps/billing-and-pricing/pricing). To try it without a billing account, that page offers a Maps Demo Key.
+
+Google has no method to destroy a map. The adapter removes everything it added, but the SDK keeps a few listeners on the page.
+
+<EngineFile id="google" />
+
+<Warning>
+  Results from Google services, such as routes from the Directions API, cannot be shown on a map
+  from another provider. The [service
+  terms](https://cloud.google.com/maps-platform/terms/maps-service-terms) say so. If your routes
+  come from Google, stay on the Google engine.
+</Warning>
+
+## Leaflet
+
+Open source, with a BSD license and no key. It draws raster tiles without WebGL. It has no rotation and no globe. The default tiles come from OpenStreetMap, and their [usage policy](https://operations.osmfoundation.org/policies/tiles/) does not allow heavy use.
+
+<EngineFile id="leaflet" />
+
+## Keys in the browser
+
+Any key used by a map is public. Restrict it by domain:
+
+- Mapbox: URL restrictions, in the [access tokens page](https://account.mapbox.com/access-tokens/).
+- Google: website restrictions, in the [credentials page](https://console.cloud.google.com/google/maps-apis/credentials). Also limit the key to the Maps JavaScript API.
+
+## Compare them
+
+Change the engine at the top of the page and look at the same map in each one.
+
+<Example name="map-basic" />

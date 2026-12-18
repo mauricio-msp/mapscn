@@ -14,13 +14,13 @@ for (const name of blockNames) {
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
 
-      await page.goto(`/view/${name}`)
+      await page.goto(`/en/view/${name}`)
       await ready(page, 'maplibre')
       await page.waitForTimeout(400)
 
       const alone = await new AxeBuilder({ page }).analyze()
 
-      await page.goto(`/blocks/${name}`)
+      await page.goto(`/en/blocks/${name}`)
       await expect(page.getByTitle(`${title} preview`)).toBeVisible()
 
       const around = await new AxeBuilder({ page }).exclude('iframe').analyze()
@@ -38,7 +38,7 @@ for (const name of blockNames) {
   test(`${name} fits 320px, and shows the whole map at every preview width`, async ({ page }) => {
     for (const width of [320, 375, 768, 1200]) {
       await page.setViewportSize({ width, height: 700 })
-      await page.goto(`/view/${name}`)
+      await page.goto(`/en/view/${name}`)
       await ready(page, 'maplibre')
 
       const overflow = await page.evaluate(
@@ -53,7 +53,7 @@ for (const name of blockNames) {
 
   test(`${name} in Leaflet`, async ({ page }) => {
     if (globe) {
-      await page.goto(`/blocks/${name}?engine=leaflet`)
+      await page.goto(`/en/blocks/${name}?engine=leaflet`)
       await expect(page.getByText('Not available in Leaflet')).toBeVisible()
       await expect(page.locator('iframe')).toHaveCount(0)
 
@@ -63,7 +63,7 @@ for (const name of blockNames) {
     const errors: string[] = []
     page.on('pageerror', ({ message }) => errors.push(message))
 
-    await page.goto(`/view/${name}?engine=leaflet`)
+    await page.goto(`/en/view/${name}?engine=leaflet`)
     await ready(page, 'leaflet')
     expect(errors).toEqual([])
   })
@@ -71,7 +71,7 @@ for (const name of blockNames) {
 
 test('the frame follows the width, the engine and the theme of the page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
-  await page.goto('/blocks/store-locator')
+  await page.goto('/en/blocks/store-locator')
 
   const frame = page.frameLocator('iframe')
   await expect(frame.locator('[data-slot=map][data-engine=maplibre]')).toBeVisible()
@@ -89,7 +89,7 @@ test('the frame follows the width, the engine and the theme of the page', async 
 })
 
 test('the globe turns, and the button pauses it', async ({ page }) => {
-  await page.goto('/view/realtime-visitors')
+  await page.goto('/en/view/realtime-visitors')
   await ready(page, 'maplibre')
 
   const marker = page.locator('[data-slot=map-marker]').first()
@@ -107,13 +107,13 @@ test('the globe turns, and the button pauses it', async ({ page }) => {
 
 test('the globe starts still when the reader prefers reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/view/realtime-visitors')
+  await page.goto('/en/view/realtime-visitors')
   await ready(page, 'maplibre')
   await expect(page.getByRole('button', { name: 'Rotate', exact: true })).toBeVisible()
 })
 
 test('the store search updates the map and the list together', async ({ page }) => {
-  await page.goto('/view/store-locator')
+  await page.goto('/en/view/store-locator')
   await ready(page, 'maplibre')
 
   await page.getByLabel('Name or area').fill('belem')

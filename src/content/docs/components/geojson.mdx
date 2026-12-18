@@ -1,29 +1,29 @@
 ---
 title: GeoJSON
-description: Areas with a fill and an outline, styled for each feature.
+description: Áreas com preenchimento e contorno, com estilo para cada feature.
 ---
 
-## One area
+## Uma área
 
-Keep the collection outside of the component, or memoize it. A new object makes the engine read all of it again.
+Mantenha a coleção fora do componente, ou use memoize. Um objeto novo faz a engine ler tudo de novo.
 
 <Example name="geojson-basic" />
 
-## Zones in a city
+## Zonas em uma cidade
 
-Put the color in the properties of each feature and read it in `styleFeature`. Here the markers are labels and buttons at the same time.
+Coloque a cor nas propriedades de cada feature e leia em `styleFeature`. Aqui os marcadores são rótulos e botões ao mesmo tempo.
 
 <Example name="geojson-zones" />
 
-## Values by country
+## Valores por país
 
-A blank map with a color for each range of values. Add a legend, and show the number on hover and click.
+Um mapa vazio com uma cor para cada faixa de valores. Adicione uma legenda e mostre o número no hover e no clique.
 
 <Example name="geojson-choropleth" />
 
-## Selectable areas
+## Áreas selecionáveis
 
-`styleFeature` changes single features and `hoverStyle` reacts to the pointer. Use some transparency, so the basemap stays readable below the areas.
+`styleFeature` muda features específicas e `hoverStyle` reage ao ponteiro. Use um pouco de transparência, para o mapa base continuar legível abaixo das áreas.
 
 <Example name="geojson-overlay" />
 

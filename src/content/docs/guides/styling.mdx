@@ -1,38 +1,38 @@
 ---
-title: Styling
-description: Use your tokens in markers, lines and areas.
+title: Estilos
+description: Use os seus tokens em marcadores, linhas e áreas.
 ---
 
-A map has three layers, and each one takes its style from a different place.
+Um mapa tem três camadas, e cada uma recebe o estilo de um lugar diferente.
 
-| Layer                               | How to style it                                         |
-| ----------------------------------- | ------------------------------------------------------- |
-| Markers, popups, tooltips, controls | Tailwind classes and shadcn tokens, through `className` |
-| Lines, areas and points             | Color props that accept a token name                    |
-| Basemap                             | Options of the engine, in `lib/map-engine.ts`           |
+| Camada                                  | Como definir o estilo                                  |
+| --------------------------------------- | ------------------------------------------------------ |
+| Marcadores, popups, tooltips, controles | Classes do Tailwind e tokens do shadcn, em `className` |
+| Linhas, áreas e pontos                  | Props de cor que aceitam o nome de um token            |
+| Mapa base                               | Opções da engine, em `lib/map-engine.ts`               |
 
-## Markers and popups
+## Marcadores e popups
 
-They are HTML. Pass any class:
+São HTML. Passe qualquer classe:
 
 ```tsx
 <MarkerContent className="rounded-full bg-chart-2 px-2 py-1 text-white">12 min</MarkerContent>
 ```
 
-## Lines and areas
+## Linhas e áreas
 
-Map libraries draw on a canvas and do not understand `var()` or `oklch()`. Give the name of the token and the component converts it to `rgb()`, again after every theme change:
+Bibliotecas de mapa desenham em um canvas e não entendem `var()` nem `oklch()`. Passe o nome do token e o componente converte para `rgb()`, de novo a cada troca de tema:
 
 ```tsx
 <MapRoute path={path} color="--chart-2" />
 ```
 
-Any CSS color works too, such as `color="#3b82f6"`. Thin lines get lost over a detailed basemap, so prefer vivid colors.
+Qualquer cor CSS também funciona, como `color="#3b82f6"`. Linhas finas se perdem sobre um mapa base detalhado, então prefira cores vivas.
 
 <Example name="route-options" />
 
-For your own layers, call `readToken('--chart-2')` from `@/components/map/token`.
+Para as suas próprias camadas, chame `readToken('--chart-2')` de `@/components/map/token`.
 
-## Dark mode
+## Modo escuro
 
-`Map` follows the `dark` class or the `data-theme` attribute of the page. Use the `theme` prop to fix one theme. Google reads the theme only when a map is created, so its map is created again and keeps the same view.
+`Map` segue a classe `dark` ou o atributo `data-theme` da página. Use a prop `theme` para fixar um tema. O Google só lê o tema quando o mapa é criado, então o mapa dele é criado de novo e mantém a mesma vista.

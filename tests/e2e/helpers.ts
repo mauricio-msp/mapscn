@@ -45,7 +45,7 @@ export async function stubTiles(page: Page) {
 
 export async function open(page: Page, engine: string) {
   await stubTiles(page)
-  await page.goto(`/lab?engine=${engine}`)
+  await page.goto(`/en/lab?engine=${engine}`)
   await ready(page, engine)
 }
 

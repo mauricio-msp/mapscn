@@ -1,23 +1,23 @@
 ---
 title: Popups
-description: A card attached to any place, with an arrow that stays on it.
+description: Um card preso a qualquer lugar, com uma seta que não sai dele.
 ---
 
-## Popup with an arrow
+## Popup com seta
 
-Add `arrow` and the popup points at its place. It opens on the side that has room, slides along the edge of the map, and the arrow follows the place the whole time. Drag this map to see it change sides.
+Adicione `arrow` e o popup aponta para o lugar. Ele abre no lado que tem espaço, desliza pela borda do mapa, e a seta acompanha o lugar o tempo todo. Arraste este mapa para ver a troca de lado.
 
 <Example name="popup-arrow" />
 
-The card is yours: `className` changes its size, color and spacing, and the arrow takes the same background and border. Raise `offset` when there is a marker on the same place, so the arrow stops at its edge. `MarkerPopup` has `arrow` too, and measures the marker by itself.
+O card é seu: `className` muda tamanho, cor e espaçamento, e a seta usa o mesmo fundo e a mesma borda. Aumente `offset` quando houver um marcador no mesmo lugar, para a seta parar na borda dele. `MarkerPopup` também tem `arrow`, e mede o marcador sozinho.
 
-## Popup on any place
+## Popup em qualquer lugar
 
-Render `MapPopup` when you want it open, and stop rendering it in `onClose`. Click the map to move this one.
+Renderize `MapPopup` quando quiser ele aberto, e pare de renderizar em `onClose`. Clique no mapa para mover este aqui.
 
 <Example name="popup-place" />
 
-When a person opens the popup with a button, add `autoFocus`. Focus moves into the popup and returns when it closes. Leave it out when the popup opens on its own.
+Quando uma pessoa abre o popup com um botão, adicione `autoFocus`. O foco entra no popup e volta quando ele fecha. Deixe de fora quando o popup abre sozinho.
 
 ## Props
 

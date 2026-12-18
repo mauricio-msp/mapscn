@@ -1,21 +1,21 @@
 ---
-title: Native API
-description: Reach what the contract does not cover, without losing the rest.
+title: API Nativa
+description: Alcance o que o contrato não cobre, sem perder o resto.
 ---
 
-## Use the contract first
+## Use o contrato primeiro
 
-`useMap()` works in every engine. It has the viewport, bounds, conversion between places and pixels, and `addLine`, `addShapes`, `addPoints` and `addOverlay`.
+`useMap()` funciona em toda engine. Ele tem a viewport, os limites, a conversão entre lugares e pixels, e `addLine`, `addShapes`, `addPoints` e `addOverlay`.
 
-This example draws 4,730 points in a single layer, and still changes engines:
+Este exemplo desenha 4.730 pontos em uma só camada, e ainda troca de engine:
 
 <Example name="points-layer" />
 
-Add the layer in an effect and remove it in the cleanup. Read the colors with `readToken`, and run the effect again when the theme changes.
+Adicione a camada em um effect e remova no cleanup. Leia as cores com `readToken` e rode o effect de novo quando o tema mudar.
 
-## Density
+## Densidade
 
-`addHeatmap` draws where the points are closest. Only MapLibre and Mapbox have it, so the method is optional:
+`addHeatmap` desenha onde os pontos estão mais próximos. Só MapLibre e Mapbox têm, então o método é opcional:
 
 ```tsx
 useEffect(() => {
@@ -29,19 +29,19 @@ useEffect(() => {
 }, [map, theme, points])
 ```
 
-The [Heatmap block](/blocks/heatmap) has the complete component.
+O [bloco Mapa de Calor](/blocks/heatmap) tem o componente completo.
 
-## Use the native map
+## Use o mapa nativo
 
-`useNativeMap` takes your engine and returns the map of that library with its own types. It returns `null` when another engine is active, so the code is safe, but the feature only exists in that engine.
+`useNativeMap` recebe a sua engine e devolve o mapa daquela biblioteca com os tipos dela. Devolve `null` quando outra engine está ativa, então o código é seguro, mas o recurso só existe naquela engine.
 
 <Example name="native-layer" />
 
-MapLibre and Mapbox remove custom layers when the style changes. Listen to `styledata` and add yours again, as the example does.
+MapLibre e Mapbox removem camadas próprias quando o estilo muda. Escute `styledata` e adicione as suas de novo, como faz o exemplo.
 
-## Your own control
+## Seu próprio controle
 
-Anything inside `Map` can call the hooks. Position it with CSS:
+Qualquer coisa dentro de `Map` pode chamar os hooks. Posicione com CSS:
 
 ```tsx
 function FitButton({ bounds }: { bounds: Bounds }) {
@@ -53,7 +53,7 @@ function FitButton({ bounds }: { bounds: Bounds }) {
       onClick={() => map?.fitBounds(bounds, 40)}
       className="absolute bottom-8 left-3 rounded-md bg-background px-3 py-2"
     >
-      Show everything
+      Mostrar tudo
     </button>
   )
 }

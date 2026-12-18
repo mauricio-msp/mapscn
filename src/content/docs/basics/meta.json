@@ -1,4 +1,4 @@
 {
-  "title": "Basics",
-  "pages": ["[Introduction](/docs)", "installation", "engines", "api-reference", "agent-skill"]
+  "title": "Primeiros passos",
+  "pages": ["[Introdução](/docs)", "installation", "engines", "api-reference", "agent-skill"]
 }

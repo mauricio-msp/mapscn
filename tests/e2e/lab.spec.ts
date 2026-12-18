@@ -184,7 +184,7 @@ for (const [engine, key] of [
   test(`${engine}: names the missing key instead of failing`, async ({ page }) => {
     test.skip(Boolean(process.env[key]), `${key} is set`)
 
-    await page.goto(`/lab?engine=${engine}`)
+    await page.goto(`/en/lab?engine=${engine}`)
     await expect(page.getByText(key)).toBeVisible()
 
     const { violations } = await new AxeBuilder({ page }).analyze()
@@ -195,7 +195,7 @@ for (const [engine, key] of [
 
 test('offers a retry when the basemap fails', async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', (route) => route.abort())
-  await page.goto('/lab?engine=maplibre')
+  await page.goto('/en/lab?engine=maplibre')
   await expect(page.getByRole('alert').filter({ hasText: 'could not be loaded' })).toBeVisible()
   await expect(page.locator('[data-slot=map-surface] > *')).toHaveCount(0)
 

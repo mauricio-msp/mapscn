@@ -1,0 +1,26 @@
+---
+title: List
+description: The data of the map as a list, for people who cannot use the map.
+---
+
+Lines, areas and points are drawings. A screen reader cannot find them. `MapList` shows the same items as buttons, and choosing one centers the map on it.
+
+## List next to the map
+
+Pass an element in `target` to show the list there, always visible. The list and the markers share the selection, so either one changes the other.
+
+<Example name="list-basic" />
+
+## List inside the map
+
+Without `target`, the list opens from a button in the corner of the map. Use it when there is no room on the side.
+
+```tsx
+<Map label="Stores">
+  <MapList label="Stores" items={stores} />
+</Map>
+```
+
+## Props
+
+<PropsTable of="MapList" />

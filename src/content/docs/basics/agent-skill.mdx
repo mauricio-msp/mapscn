@@ -1,22 +1,22 @@
 ---
-title: Agent Skill
-description: Teach your coding agent to use these components without guessing.
+title: Skill para Agentes
+description: Ensine o seu agente de código a usar estes componentes sem adivinhar.
 ---
 
-Coding agents know the older map libraries well, so they tend to mix `[lat, lng]` pairs or vendor calls into your components. The skill is a short file with the rules, the component list and the common mistakes.
+Agentes de código conhecem bem as bibliotecas de mapa antigas, então costumam misturar pares `[lat, lng]` ou chamadas do fornecedor nos seus componentes. A skill é um arquivo curto com as regras, a lista de componentes e os erros comuns.
 
-## Install
+## Instalar
 
-Copy the file to the skills folder of your agent. For Claude Code, that is `.claude/skills/map-components/SKILL.md` in your project.
+Copie o arquivo para a pasta de skills do seu agente. No Claude Code, é `.claude/skills/map-components/SKILL.md` no seu projeto.
 
 <SkillDownload />
 
-## For other tools
+## Para outras ferramentas
 
-The file [llms.txt](/llms.txt) lists every page of this documentation with a short description. Give its address to any assistant that can read the web.
+O arquivo [llms.txt](/llms.txt) lista cada página desta documentação, em inglês, com uma descrição curta. Passe o endereço para qualquer assistente que leia a web.
 
-## What to ask for
+## O que pedir
 
-With the skill installed, ask for "a map with a popup where I click". The answer should look like this.
+Com a skill instalada, peça "um mapa com um popup onde eu clicar". A resposta deve se parecer com isto.
 
 <Example name="popup-place" />

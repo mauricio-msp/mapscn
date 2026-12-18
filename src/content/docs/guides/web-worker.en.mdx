@@ -1,0 +1,46 @@
+---
+title: Web Worker
+description: Make MapLibre load its worker with strict security rules or other bundlers.
+---
+
+MapLibre reads tiles in a Web Worker. Version 6 loads it from a separate file. In Next.js the adapter finds that file by itself, and you can skip this page.
+
+## Content Security Policy
+
+The worker and the tiles need permission. Start with this for the default basemap, and replace the address when you use another provider:
+
+```text
+worker-src 'self' blob:;
+connect-src 'self' https://tiles.openfreemap.org;
+img-src 'self' data: blob:;
+```
+
+## Vite
+
+Vite needs to see the worker as a file of its own:
+
+```ts title="lib/map-engine.ts"
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+import { maplibre } from '@/components/map/engines/maplibre'
+
+export const mapEngine = maplibre({ workerUrl })
+```
+
+## Host the file yourself
+
+Copy the worker to your public folder each time you update the package, since both must have the same version. Check the `dist` folder for other files that it imports, and copy them too.
+
+```ts title="lib/map-engine.ts"
+export const mapEngine = maplibre({ workerUrl: '/maplibre/maplibre-gl-worker.mjs' })
+```
+
+## How to notice a problem
+
+When the worker cannot start, the map stays empty or shows its error message with the "Try again" button. The browser console names the blocked address.
+
+## Check it
+
+With MapLibre selected, this map uses the worker. If the same example stays empty in your project, the worker did not load.
+
+<Example name="map-basic" />

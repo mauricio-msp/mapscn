@@ -4,7 +4,7 @@ import { site } from '@/lib/site'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/view/', '/lab', '/pt/view/', '/pt/lab'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/view/', '/lab', '/en/view/', '/en/lab'] },
     sitemap: `${site.url}/sitemap.xml`,
   }
 }

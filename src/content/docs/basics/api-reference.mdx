@@ -1,22 +1,22 @@
 ---
-title: API Reference
-description: Every component and its props, generated from the TypeScript types.
+title: Referência da API
+description: Todos os componentes e suas props, gerados a partir dos tipos TypeScript.
 ---
 
-## Anatomy
+## Anatomia
 
 ```tsx
-<Map label="Stores">
+<Map label="Lojas">
   <MapControls />
 
-  <MapMarker at={[lng, lat]} label="Store">
+  <MapMarker at={[lng, lat]} label="Loja">
     <MarkerContent />
     <MarkerLabel />
     <MarkerTooltip />
     <MarkerPopup />
   </MapMarker>
 
-  <MapPopup at={[lng, lat]} label="Place" />
+  <MapPopup at={[lng, lat]} label="Lugar" />
 
   <MapRoute path={path} />
   <RouteProgress path={path} progress={0.5} />
@@ -26,17 +26,17 @@ description: Every component and its props, generated from the TypeScript types.
   <MapGeoJSON data={areas} />
   <MapDots data={areas} />
   <MapCluster items={items} />
-  <MapList label="Stores" items={items} />
+  <MapList label="Lojas" items={items} />
 </Map>
 ```
 
-Colors accept the name of a CSS variable, such as `--primary`, or any CSS color.
+As cores aceitam o nome de uma variável CSS, como `--primary`, ou qualquer cor CSS.
 
 ## Hooks
 
 ### useMap
 
-Returns the current map, or `null` while the engine loads. The methods are the same in every engine.
+Devolve o mapa atual, ou `null` enquanto a engine carrega. Os métodos são os mesmos em toda engine.
 
 ```tsx
 const map = useMap()
@@ -46,14 +46,14 @@ map?.setViewport({ center: [-9.14, 38.72], zoom: 12 }, { animate: true })
 
 ### useNativeMap
 
-Returns the map object of the library, or `null` when another engine is active. See [Native API](/docs/guides/native-api).
+Devolve o objeto de mapa da biblioteca, ou `null` quando outra engine está ativa. Veja [API Nativa](/docs/guides/native-api).
 
-## Components
+## Componentes
 
 <AllProps />
 
-## See props at work
+## Veja as props em ação
 
-A map that reports its position, through `viewport` and `onViewportChange`.
+Um mapa que informa a própria posição, com `viewport` e `onViewportChange`.
 
 <Example name="map-controlled" />

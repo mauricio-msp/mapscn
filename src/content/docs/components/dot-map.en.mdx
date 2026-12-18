@@ -1,0 +1,34 @@
+---
+title: Dot Map
+description: Areas filled with a regular grid of dots.
+---
+
+The examples use country borders from [Natural Earth](https://www.naturalearthdata.com/), which are in the public domain.
+
+## World in dots
+
+<Example name="dots-basic" />
+
+## Highlighted countries
+
+`styleFeature` receives the country of each dot. The names below the map repeat what the color says.
+
+<Example name="dots-highlight" />
+
+## Globe
+
+Use `grid="sphere"` with a globe. It removes dots near the poles, where a flat grid would crowd them.
+
+<Example name="dots-globe" />
+
+## Your own areas
+
+Cut areas at the 180th meridian, as the [GeoJSON standard](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.9) asks. An area that jumps from 180 to -180 fills a band around the whole world. Some TopoJSON files come without that cut.
+
+## Cost
+
+A smaller `spacing` grows fast: half the distance means four times the dots.
+
+## Props
+
+<PropsTable of="MapDots" />

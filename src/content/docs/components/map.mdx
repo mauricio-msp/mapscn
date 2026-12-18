@@ -1,36 +1,36 @@
 ---
-title: Map
-description: Loads the engine, follows your theme and gives the other components a place to draw.
+title: Mapa
+description: Carrega a engine, segue o seu tema e dá aos outros componentes um lugar para desenhar.
 ---
 
 <Warning>
-  The `map` item reads `lib/map-engine.ts`. Start with a `setup` item, as the [installation
-  page](/docs/basics/installation) shows, so that file exists.
+  O item `map` lê `lib/map-engine.ts`. Comece com um item `setup`, como mostra a [página de
+  instalação](/docs/basics/installation), para esse arquivo existir.
 </Warning>
 
-## Basic map
+## Mapa básico
 
-`label` is required. Screen readers announce it as the name of the region. The map fills its box, so set the height with `className`.
+`label` é obrigatório. Leitores de tela anunciam ele como o nome da região. O mapa preenche a caixa onde está, então defina a altura com `className`.
 
 <Example name="map-basic" />
 
-## Controlled viewport
+## Viewport controlada
 
-Pass `viewport` and `onViewportChange` to keep center and zoom in your state. The callback runs at most once per frame. While someone moves the map, the map leads and your state follows.
+Passe `viewport` e `onViewportChange` para manter centro e zoom no seu estado. O callback roda no máximo uma vez por frame. Enquanto alguém move o mapa, o mapa conduz e o seu estado acompanha.
 
 <Example name="map-controlled" />
 
-Use `center` and `zoom` when you only need a starting point. The map then moves without rendering React again.
+Use `center` e `zoom` quando só precisar de um ponto de partida. O mapa então se move sem renderizar o React de novo.
 
-## No basemap
+## Sem mapa base
 
-`blank` removes the streets and keeps your data. It also makes no tile requests.
+`blank` remove as ruas e mantém os seus dados. Também não faz nenhuma requisição de tiles.
 
 <Example name="map-blank" />
 
-## Gestures
+## Gestos
 
-With a mouse, the wheel zooms the map. On a touch screen, one finger scrolls the page and two fingers move the map, so nobody gets stuck on a phone. Set `gestures="greedy"` on a screen that is only a map, or `gestures="cooperative"` in a long page, where zooming with the wheel then needs Ctrl or Cmd.
+Com mouse, a roda dá zoom no mapa. Em tela de toque, um dedo rola a página e dois dedos movem o mapa, para ninguém ficar preso no celular. Defina `gestures="greedy"` em uma tela que é só um mapa, ou `gestures="cooperative"` em uma página longa, onde o zoom com a roda passa a exigir Ctrl ou Cmd.
 
 ## Props
 

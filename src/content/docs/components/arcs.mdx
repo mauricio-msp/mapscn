@@ -1,23 +1,23 @@
 ---
-title: Arcs
-description: Curved lines that connect two places.
+title: Arcos
+description: Linhas curvas que ligam dois lugares.
 ---
 
-## Simple arcs
+## Arcos simples
 
-The curve is calculated in plain TypeScript, so it is the same in every engine. It takes the short way across the 180th meridian. Give each arc its own color, and use `projection="globe"` for long distances. Leaflet and Google Maps show the same arcs on a flat map.
+A curva é calculada em TypeScript puro, então é igual em toda engine. Ela pega o caminho curto pelo meridiano 180. Dê uma cor para cada arco e use `projection="globe"` em longas distâncias. Leaflet e Google Maps mostram os mesmos arcos em um mapa plano.
 
 <Example name="arc-basic" />
 
-## Interactive arcs
+## Arcos interativos
 
-Choose a region to see its latency to the others. The color says if a link is fast, and the number on the arc says it without color. That number sits at `pointAlong(arcPath(from, to), 0.68)`. Lines only react to the pointer, so the markers and the buttons below the map offer the same choice to the keyboard.
+Escolha uma região para ver a latência até as outras. A cor diz se a ligação é rápida, e o número sobre o arco diz o mesmo sem depender da cor. Esse número fica em `pointAlong(arcPath(from, to), 0.68)`. Linhas só reagem ao ponteiro, por isso os marcadores e os botões abaixo do mapa oferecem a mesma escolha pelo teclado.
 
 <Example name="arc-interactive" />
 
-## Animated arcs
+## Arcos animados
 
-`arcPath` returns a normal path, so `RouteProgress` and `RouteMarker` work on it. Movement that lasts more than five seconds needs a button to pause it.
+`arcPath` devolve um caminho comum, então `RouteProgress` e `RouteMarker` funcionam nele. Movimento que dura mais de cinco segundos precisa de um botão para pausar.
 
 <Example name="arc-animated" />
 

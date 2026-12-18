@@ -1,23 +1,23 @@
 ---
-title: Rotation
-description: Turn the globe slowly, with a button that pauses it.
+title: Rotação
+description: Gire o globo devagar, com um botão que pausa.
 ---
 
-`MapSpin` moves the map to the east and adds its own pause button. It pauses when someone touches the map or uses the keyboard on it, and starts paused when the reader prefers reduced motion.
+`MapSpin` move o mapa para o leste e traz o próprio botão de pausa. Ele pausa quando alguém toca no mapa ou usa o teclado nele, e começa pausado quando a pessoa prefere menos movimento.
 
 <Example name="spin-basic" />
 
-A blank globe has no ocean, so it blends with the page. Here one `MapGeoJSON` with the whole sphere, in a light tone of the same color, draws the water below the countries.
+Um globo vazio não tem oceano, então se mistura com a página. Aqui um `MapGeoJSON` com a esfera inteira, em um tom claro da mesma cor, desenha a água abaixo dos países.
 
-## Pause it yourself
+## Pause você mesmo
 
-Set `paused` while something is selected, so the globe does not carry the place away:
+Defina `paused` enquanto algo está selecionado, para o globo não levar o lugar embora:
 
 ```tsx
 <MapSpin speed={3} paused={selectedId !== undefined} />
 ```
 
-The blocks [Realtime Visitors](/blocks/realtime-visitors) and [Community Globe](/blocks/community-globe) show it working.
+Os blocos [Visitantes em Tempo Real](/blocks/realtime-visitors) e [Globo da Comunidade](/blocks/community-globe) mostram isso funcionando.
 
 ## Props
 

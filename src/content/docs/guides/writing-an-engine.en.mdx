@@ -1,0 +1,49 @@
+---
+title: Writing an Engine
+description: Connect another map library and prove that it works.
+---
+
+An engine is a function that returns an object with a `name` and a `mount` method. All types are in `components/map/engine.ts`.
+
+```ts title="components/map/engines/my-map.ts"
+import type { MapEngine } from '@/components/map/engine'
+
+export function myMap(): MapEngine<NativeMap> {
+  return {
+    name: 'my-map',
+
+    async mount(el, { center, zoom, theme, interactive, basemap, gestures }) {
+      const lib = await import('my-map')
+      const native = new lib.Map(el, { center, zoom })
+
+      return { native, map: createInstance(native) }
+    },
+  }
+}
+```
+
+## Rules
+
+- Load the library with `import()` inside `mount`. Nothing of it may be in the first bundle.
+- Places are `[lng, lat]`. Convert them in the adapter if the library wants the opposite.
+- Zoom uses tiles of 512 pixels. If the library uses 256 pixel tiles, its zoom is one level higher, so add one when you write and remove one when you read.
+- Every `add` method returns a handle with `remove`. After `destroy`, no listener, canvas or element may stay.
+- Put all overlays in the same parent element. `Map` sorts them, so focus follows the order of the data.
+- If the library cannot do something optional, leave the property out. Do not write a method that throws.
+- Keep the credits of the provider visible, and mark them with `data-slot="map-attribution"`. `Map` then adds the button that folds them, so leave the mark out if the provider does not allow that.
+
+## Run the contract tests
+
+The tests are in the repository, not in the installed files. Clone it, add your engine to `tests/contract/engines.ts` and run:
+
+```bash
+pnpm test:browser
+```
+
+The same suite runs in a real browser for every engine. It checks the position of overlays with a tolerance of two pixels, the viewport, lines after a theme change, events, gestures and cleanup.
+
+## Same component, any engine
+
+Change the engine at the top of the page. The code of this example stays the same, and that must also be true for your engine.
+
+<Example name="cluster-basic" />

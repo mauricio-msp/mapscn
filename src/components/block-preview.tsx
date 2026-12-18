@@ -10,7 +10,8 @@ import { buttonVariants } from '@/components/ui/button'
 import { blocks, GLOBE_ENGINES, GLOBE_REASON, type Block, type BlockName } from '@/lib/blocks'
 import { useEngineId } from '@/lib/engine-store'
 import { engines } from '@/lib/engines'
-import { useTranslate } from '@/components/locale-provider'
+import { useLocale, useTranslate } from '@/components/locale-provider'
+import { localize } from '@/lib/i18n/config'
 
 const SIZES = [
   { id: 'desktop', label: 'Desktop', Icon: Monitor },
@@ -20,6 +21,7 @@ const SIZES = [
 
 export function BlockPreview({ name }: { name: BlockName }) {
   const t = useTranslate()
+  const locale = useLocale()
   const engineId = useEngineId()
   const [size, setSize] = useState('desktop')
 
@@ -27,6 +29,7 @@ export function BlockPreview({ name }: { name: BlockName }) {
   const { label, missingKey } = engines[engineId]
   const supported = !globe || GLOBE_ENGINES.includes(engineId)
   const live = supported && !missingKey
+  const view = `${localize(`/view/${name}`, locale)}?engine=${engineId}`
 
   return (
     <div>
@@ -56,10 +59,7 @@ export function BlockPreview({ name }: { name: BlockName }) {
           <EngineSelect className="md:hidden" />
 
           {live && (
-            <a
-              href={`/view/${name}?engine=${engineId}`}
-              className={buttonVariants({ variant: 'outline' })}
-            >
+            <a href={view} className={buttonVariants({ variant: 'outline' })}>
               <SquareArrowOutUpRight aria-hidden className="size-4" />
               {t('Full page')}
             </a>
@@ -69,11 +69,11 @@ export function BlockPreview({ name }: { name: BlockName }) {
 
       <div
         data-size={size}
-        className="relative mx-auto h-[44rem] overflow-hidden rounded-xl border bg-card transition-[max-width] duration-300 motion-reduce:transition-none max-w-full data-[size=phone]:max-w-[375px] data-[size=tablet]:max-w-[768px]"
+        className="relative mx-auto h-176 overflow-hidden rounded-xl border bg-card transition-[max-width] duration-300 motion-reduce:transition-none max-w-full data-[size=phone]:max-w-93.75 data-[size=tablet]:max-w-3xl"
       >
         {live ? (
           <iframe
-            src={`/view/${name}?engine=${engineId}`}
+            src={view}
             title={t('{title} preview', { title: t(title) })}
             loading="lazy"
             className="size-full"

@@ -131,7 +131,7 @@ To use Mapbox and Google Maps, copy `.env.example` to `.env.local` and add the k
 | `pnpm size`                  | Size limits of the core and the adapters                                    |
 | `pnpm capture`               | Takes the pictures of the site and of this file. The site has to be running |
 
-To publish the site, set `NEXT_PUBLIC_SITE_URL` to its address and read [the basemaps guide](src/content/docs/guides/basemaps.mdx) to choose a map source for production. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules of the code.
+To publish the site, set `NEXT_PUBLIC_SITE_URL` to its address and read [the basemaps guide](src/content/docs/guides/basemaps.en.mdx) to choose a map source for production. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules of the code.
 
 ## License
 

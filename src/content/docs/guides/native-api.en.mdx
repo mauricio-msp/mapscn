@@ -1,0 +1,60 @@
+---
+title: Native API
+description: Reach what the contract does not cover, without losing the rest.
+---
+
+## Use the contract first
+
+`useMap()` works in every engine. It has the viewport, bounds, conversion between places and pixels, and `addLine`, `addShapes`, `addPoints` and `addOverlay`.
+
+This example draws 4,730 points in a single layer, and still changes engines:
+
+<Example name="points-layer" />
+
+Add the layer in an effect and remove it in the cleanup. Read the colors with `readToken`, and run the effect again when the theme changes.
+
+## Density
+
+`addHeatmap` draws where the points are closest. Only MapLibre and Mapbox have it, so the method is optional:
+
+```tsx
+useEffect(() => {
+  const layer = map?.addHeatmap?.(points, {
+    colors: ['--chart-5', '--chart-1', '--chart-3'].map((color) => readToken(color)),
+    radius: 14,
+    weight: ({ properties }) => properties?.weight ?? 1,
+  })
+
+  return () => layer?.remove()
+}, [map, theme, points])
+```
+
+The [Heatmap block](/blocks/heatmap) has the complete component.
+
+## Use the native map
+
+`useNativeMap` takes your engine and returns the map of that library with its own types. It returns `null` when another engine is active, so the code is safe, but the feature only exists in that engine.
+
+<Example name="native-layer" />
+
+MapLibre and Mapbox remove custom layers when the style changes. Listen to `styledata` and add yours again, as the example does.
+
+## Your own control
+
+Anything inside `Map` can call the hooks. Position it with CSS:
+
+```tsx
+function FitButton({ bounds }: { bounds: Bounds }) {
+  const map = useMap()
+
+  return (
+    <button
+      type="button"
+      onClick={() => map?.fitBounds(bounds, 40)}
+      className="absolute bottom-8 left-3 rounded-md bg-background px-3 py-2"
+    >
+      Show everything
+    </button>
+  )
+}
+```

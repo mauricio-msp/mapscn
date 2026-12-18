@@ -71,20 +71,20 @@ test('translates the data that the site shows', () => {
 })
 
 test('has every page of the documentation in both languages, with the same examples', () => {
-  const pages = filesOf(DOCS).filter((file) => file.endsWith('.mdx') && !file.endsWith('.pt.mdx'))
+  const pages = filesOf(DOCS).filter((file) => file.endsWith('.mdx') && !file.endsWith('.en.mdx'))
   const tags = (file: string) =>
     readFileSync(file, 'utf8').match(/<(?:Example|Install|PropsTable|EngineFile) [^>]*>/g) ?? []
 
   for (const page of pages) {
-    expect(tags(page.replace(/\.mdx$/, '.pt.mdx')), page).toEqual(tags(page))
+    expect(tags(page.replace(/\.mdx$/, '.en.mdx')), page).toEqual(tags(page))
   }
 })
 
 test('adds and removes the language of a path', () => {
-  expect(localize('/', 'pt')).toBe('/pt')
-  expect(localize('/pt', 'en')).toBe('/')
-  expect(localize('/docs/components/map#props', 'pt')).toBe('/pt/docs/components/map#props')
-  expect(localize('/pt/docs', 'pt')).toBe('/pt/docs')
-  expect(barePath('/en/docs')).toBe('/docs')
+  expect(localize('/', 'en')).toBe('/en')
+  expect(localize('/en', 'pt')).toBe('/')
+  expect(localize('/docs/components/map#props', 'en')).toBe('/en/docs/components/map#props')
+  expect(localize('/en/docs', 'en')).toBe('/en/docs')
+  expect(barePath('/pt/docs')).toBe('/docs')
   expect(barePath('/ptero')).toBe('/ptero')
 })

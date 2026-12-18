@@ -1,0 +1,124 @@
+---
+title: Basemaps
+description: Streets, satellite, terrain or nothing at all. Choose the type of map and who serves it.
+---
+
+The basemap is the picture below your data. You choose it once, in `lib/map-engine.ts`, and every map of your project uses it. The default needs no key, so you can start right away and decide later.
+
+## Types of map
+
+| Type            | What it shows                         | Good for                                   |
+| --------------- | ------------------------------------- | ------------------------------------------ |
+| Minimal         | Soft streets and few names            | Dashboards, where your data must stand out |
+| Streets         | Roads, places and names in full color | Store locators, deliveries and directions  |
+| Buildings in 3D | Streets with the height of buildings  | Real estate, city tours and presentations  |
+| Satellite       | Photos from planes and satellites     | Farming, construction and property         |
+| Topographic     | Relief, contour lines and trails      | Hiking, outdoor sports and environment     |
+| Cycling         | Bike lanes, slopes and surfaces       | Bike routes and shared bikes               |
+| Blank           | Nothing, only what you draw           | World maps of values, dot maps and globes  |
+
+Change the type to compare them in the same place. Each option is another `maplibre()` engine, passed to `Map` in the `engine` prop.
+
+<Example name="basemap-styles" />
+
+## Default
+
+Without options, each engine starts with a quiet map that follows the light and dark theme.
+
+| Engine      | Light                | Dark                                   | Key |
+| ----------- | -------------------- | -------------------------------------- | --- |
+| MapLibre    | OpenFreeMap Positron | OpenFreeMap Dark                       | No  |
+| Leaflet     | OpenStreetMap tiles  | The same tiles, darkened with a filter | No  |
+| Mapbox      | Mapbox Light         | Mapbox Dark                            | Yes |
+| Google Maps | Google roadmap       | The dark color scheme of Google        | Yes |
+
+## Styles in MapLibre
+
+Pass the address of any [style file](https://maplibre.org/maplibre-style-spec/), one for each theme.
+
+```ts title="lib/map-engine.ts"
+export const mapEngine = maplibre({
+  light: 'https://tiles.openfreemap.org/styles/bright',
+  dark: 'https://tiles.openfreemap.org/styles/fiord',
+})
+```
+
+OpenFreeMap has five styles, all without a key:
+
+| Style      | Look                                     |
+| ---------- | ---------------------------------------- |
+| `positron` | Minimal and light. The default           |
+| `dark`     | Minimal and dark. The default            |
+| `bright`   | Streets in full color                    |
+| `liberty`  | Streets with buildings in 3D when tilted |
+| `fiord`    | Dark blue                                |
+
+Photos and other images that come as tiles need a small style object around them. The example above has one for satellite.
+
+## Tiles in Leaflet
+
+Leaflet uses images. Pass the address with `{z}`, `{x}` and `{y}`, the credits that the provider asks for, and the highest zoom that it serves.
+
+```ts title="lib/map-engine.ts"
+export const mapEngine = leaflet({
+  light: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; OpenStreetMap contributors, SRTM | OpenTopoMap (CC-BY-SA)',
+  maxNativeZoom: 17,
+})
+```
+
+Without `dark`, a CSS filter darkens the light tiles. Pass the same address in both to keep the real colors, as you want with photos.
+
+<Example name="basemap-tiles" />
+
+## Styles in Mapbox
+
+Use the address of a style from Mapbox or from your own account. Mapbox still serves its classic styles, but no longer develops them.
+
+```ts title="lib/map-engine.ts"
+export const mapEngine = mapbox({
+  accessToken: process.env.NEXT_PUBLIC_MAPBOX_TOKEN,
+  light: 'mapbox://styles/mapbox/streets-v12',
+  dark: 'mapbox://styles/mapbox/dark-v11',
+})
+```
+
+The [list of styles](https://docs.mapbox.com/map-styles/reference/) also has outdoors, satellite and navigation.
+
+## Styles in Google Maps
+
+Google styles live in the cloud. Create a [map ID](https://developers.google.com/maps/documentation/get-map-id), style it in the console and pass it as `mapId`.
+
+## Blank
+
+With `blank` there is no provider, no key and no request for tiles. Build the map in three layers:
+
+1. **Land.** `MapGeoJSON` with the countries in a quiet color, or `MapDots` for a dotted look.
+2. **Data.** A strong color for the countries that matter, or arcs and clusters on top.
+3. **Names.** A few markers, since a blank map has no labels.
+
+<Example name="basemap-blank" />
+
+## Providers
+
+Conditions checked in December 2026. Read the page of the provider before you publish, because prices and terms change.
+
+| Provider                                                                    | Types                                                         | Key                       | Commercial use                                         |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------- | ------------------------------------------------------ |
+| [OpenFreeMap](https://openfreemap.org/)                                     | Minimal, streets, 3D                                          | No                        | Yes. No guarantee that it stays online                 |
+| [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/) | Streets                                                       | No                        | Light use only. Access can be blocked without notice   |
+| [OpenTopoMap](https://opentopomap.org/about)                                | Topographic                                                   | No                        | Yes, with light use. No guarantee                      |
+| [CyclOSM](https://github.com/cyclosm/cyclosm-cartocss-style)                | Cycling                                                       | No                        | Follows the tile policy of OpenStreetMap               |
+| [USGS](https://basemap.nationalmap.gov/)                                    | Satellite and topographic, detailed only in the United States | No                        | Public domain data                                     |
+| [CARTO](https://docs.carto.com/faqs/carto-basemaps)                         | Minimal, streets                                              | Free. Required for images | Free up to 1 million requests a month                  |
+| [MapTiler](https://www.maptiler.com/cloud/pricing/)                         | Streets, satellite, outdoor and others                        | Yes                       | Paid plans. The free one is for tests and personal use |
+| [Stadia Maps](https://stadiamaps.com/pricing)                               | Minimal, outdoors, satellite, artistic                        | Yes                       | Paid plans. The free one does not allow it             |
+| [EOxCloudless](https://cloudless.eox.at/documentation/license)              | Satellite of the whole world                                  | No                        | Needs a license from EOX                               |
+| [Protomaps](https://docs.protomaps.com/)                                    | Minimal, streets                                              | No, you host the file     | Yes, with credit to OpenStreetMap                      |
+
+## Before you publish
+
+- **Estimate the requests.** One visit loads dozens of tiles. Compare that with the free amount of the provider.
+- **Keep the credits.** The map opens with them visible, and the info button folds them. Do not cover them or the button with your own elements. The credits of Google Maps have no button, because its terms do not let you hide them.
+- **Restrict your key.** Keys in the browser are public. Limit yours to your domains in the account page of the provider.
+- **Have a second option.** Free services have no guarantee. Changing the provider is one line in `lib/map-engine.ts`.

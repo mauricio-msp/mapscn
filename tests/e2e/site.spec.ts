@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { chooseEngine, ready, stubTiles } from './helpers'
 
 const docs = readdirSync('src/content/docs', { recursive: true, encoding: 'utf8' })
-  .filter((file) => file.endsWith('.mdx') && !file.endsWith('.pt.mdx'))
+  .filter((file) => file.endsWith('.mdx') && !file.endsWith('.en.mdx'))
   .map((file) => {
     const path = file.replaceAll('\\', '/').replace(/(\/?index)?\.mdx$/, '')
 
@@ -15,10 +15,10 @@ const docs = readdirSync('src/content/docs', { recursive: true, encoding: 'utf8'
   })
 
 const translated = [
-  '/pt',
-  '/pt/blocks',
-  '/pt/docs/basics/installation',
-  '/pt/docs/components/popups',
+  '/en',
+  '/en/blocks',
+  '/en/docs/basics/installation',
+  '/en/docs/components/popups',
 ]
 
 const pages = ['/', '/blocks', ...docs, ...translated]
@@ -72,7 +72,7 @@ for (const path of pages) {
 }
 
 test('the home page changes the engine in place', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/en')
   await ready(page, 'maplibre')
 
   const region = page.getByRole('region', { name: 'Drive to Cascavel' })
@@ -98,7 +98,7 @@ test('the home page changes the engine in place', async ({ page }) => {
 test('the engine follows the reader through the site and comes back on the next visit', async ({
   page,
 }) => {
-  await page.goto('/docs/components/routes')
+  await page.goto('/en/docs/components/routes')
   await chooseEngine(page, 'Leaflet')
   await ready(page, 'leaflet')
 
@@ -106,15 +106,15 @@ test('the engine follows the reader through the site and comes back on the next 
   await expect(page.getByRole('heading', { level: 1, name: 'Arcs' })).toBeVisible()
   await expect(page).toHaveURL(/engine=leaflet/)
 
-  await page.goto('/docs/components/map')
+  await page.goto('/en/docs/components/map')
   await expect(page.locator('[data-slot=map][data-engine=leaflet]').first()).toBeVisible()
 
-  await page.goto('/docs/components/map?engine=maplibre')
+  await page.goto('/en/docs/components/map?engine=maplibre')
   await expect(page.locator('[data-slot=map][data-engine=maplibre]').first()).toBeVisible()
 })
 
 test('explains why an example does not work and offers another engine', async ({ page }) => {
-  await page.goto('/docs/components/dot-map?engine=leaflet')
+  await page.goto('/en/docs/components/dot-map?engine=leaflet')
 
   const globe = preview(page, 'dots-globe')
   await globe.scrollIntoViewIfNeeded()
@@ -127,7 +127,7 @@ test('explains why an example does not work and offers another engine', async ({
 test('shows a picture, the name of the key and the code without a key', async ({ page }) => {
   test.skip(Boolean(process.env.NEXT_PUBLIC_MAPBOX_TOKEN), 'The key is set')
 
-  await page.goto('/docs/components/routes?engine=mapbox')
+  await page.goto('/en/docs/components/routes?engine=mapbox')
 
   const route = preview(page, 'route-basic')
   await expect(route.getByText('NEXT_PUBLIC_MAPBOX_TOKEN')).toBeVisible()
@@ -144,10 +144,10 @@ test('shows a picture, the name of the key and the code without a key', async ({
 
 test('never keeps more than four live maps', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 5000 })
-  await page.goto('/docs/components/markers')
+  await page.goto('/en/docs/components/markers')
   await page.waitForTimeout(1500)
 
-  for (const path of ['/docs/components/markers', '/docs/components/dot-map']) {
+  for (const path of ['/en/docs/components/markers', '/en/docs/components/dot-map']) {
     await page.goto(path)
     await scrollThrough(page)
 
@@ -156,7 +156,7 @@ test('never keeps more than four live maps', async ({ page }) => {
 })
 
 test('shows the logo in the header, the footer and the menu', async ({ page }) => {
-  await page.goto('/docs')
+  await page.goto('/en/docs')
 
   const links = page.getByRole('link', { name: 'mapscn home', exact: true })
   await expect(links).toHaveCount(2)
@@ -167,7 +167,7 @@ test('shows the logo in the header, the footer and the menu', async ({ page }) =
   await page.setViewportSize({ width: 320, height: 640 })
   await page.getByRole('button', { name: 'Open menu' }).click()
   await page.getByRole('dialog').getByRole('link', { name: 'mapscn home', exact: true }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/en')
   await expect(page.getByRole('dialog')).toBeHidden()
 })
 
@@ -181,7 +181,7 @@ for (const engine of ['maplibre', 'leaflet']) {
 
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
-      await page.goto(`/view/controls?engine=${engine}`)
+      await page.goto(`/en/view/controls?engine=${engine}`)
       await ready(page, engine)
       await page.getByRole('button', { name: 'Find my location' }).click()
 
@@ -212,7 +212,7 @@ for (const engine of ['maplibre', 'leaflet']) {
   })
 
   test(`folds and shows the map credits in ${engine}`, async ({ page }) => {
-    await page.goto(`/view/map-basic?engine=${engine}`)
+    await page.goto(`/en/view/map-basic?engine=${engine}`)
     await ready(page, engine)
 
     const button = page.getByRole('button', { name: 'Map credits' })
@@ -244,7 +244,7 @@ for (const { name, engine, label, options } of [
   },
 ]) {
   test(`${name} changes the type of map`, async ({ page }) => {
-    await page.goto(`/view/${name}?engine=${engine}`)
+    await page.goto(`/en/view/${name}?engine=${engine}`)
     await ready(page, engine)
 
     for (const option of options) {
@@ -268,7 +268,7 @@ test('every page of components and guides has a live example', async ({ page }) 
 
 test('says when the location is denied', async ({ page, context }) => {
   await context.clearPermissions()
-  await page.goto('/view/controls')
+  await page.goto('/en/view/controls')
   await ready(page, 'maplibre')
   await page.getByRole('button', { name: 'Find my location' }).click()
   await expect(page.getByText('Location permission was denied.')).toBeVisible()
@@ -276,7 +276,7 @@ test('says when the location is denied', async ({ page, context }) => {
 })
 
 test('turns the map back to north in one smooth movement', async ({ page }) => {
-  await page.goto('/view/controls')
+  await page.goto('/en/view/controls')
   await ready(page, 'maplibre')
 
   const compass = page.getByRole('button', { name: 'Reset rotation and tilt' })
@@ -302,7 +302,7 @@ test('turns the map back to north in one smooth movement', async ({ page }) => {
 })
 
 test('searches and opens a page with the keyboard', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/en')
   await ready(page, 'maplibre')
   await page.waitForTimeout(700)
   await page.keyboard.press('Control+k')
@@ -325,7 +325,7 @@ test('searches and opens a page with the keyboard', async ({ page }) => {
 
 test('opens the menu on a small screen and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto('/docs')
+  await page.goto('/en/docs')
   await ready(page, 'maplibre')
   await page.waitForTimeout(700)
 
@@ -343,7 +343,7 @@ test('opens the menu on a small screen and returns focus', async ({ page }) => {
 
 test('remembers the theme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
-  await page.goto('/')
+  await page.goto('/en')
   await page.getByRole('button', { name: 'Switch between light and dark' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
 
@@ -360,7 +360,7 @@ test('loads no vendor code on a page without maps', async ({ page }) => {
     }
   })
 
-  await page.goto('/docs/basics/installation')
+  await page.goto('/en/docs/basics/installation')
   await page.waitForLoadState('networkidle')
 
   expect(scripts.length).toBeGreaterThan(0)
@@ -370,7 +370,7 @@ test('loads no vendor code on a page without maps', async ({ page }) => {
 test('the install steps follow the engine, and the commands follow the package manager', async ({
   page,
 }) => {
-  await page.goto('/docs/basics/installation')
+  await page.goto('/en/docs/basics/installation')
 
   const setup = page.getByRole('tabpanel', { name: 'Mapbox' })
   await page.getByRole('tab', { name: 'Mapbox' }).click()
@@ -381,14 +381,14 @@ test('the install steps follow the engine, and the commands follow the package m
   await setup.getByRole('tab', { name: 'bun' }).click()
   await expect(setup.getByText(/bunx --bun shadcn@latest add .*setup-mapbox/)).toBeVisible()
 
-  await page.goto('/docs/components/markers')
+  await page.goto('/en/docs/components/markers')
   await expect(page.getByText(/bunx --bun shadcn@latest add/).first()).toBeVisible()
   await expect(page.locator('[data-engine-hint]:visible')).toHaveCount(1)
   await expect(page.locator('[data-engine-hint]:visible')).toContainText('mapbox-gl')
 })
 
 test('a navigation animates the page and leaves the header still', async ({ page }) => {
-  await page.goto('/docs')
+  await page.goto('/en/docs')
 
   await page.evaluate(() => {
     const names = new Set<string>()
@@ -419,22 +419,22 @@ test('a navigation animates the page and leaves the header still', async ({ page
 test('shows the same page in the other language and keeps it while navigating', async ({
   page,
 }) => {
-  await page.goto('/docs/components/routes')
+  await page.goto('/en/docs/components/routes')
   await page.getByRole('link', { name: 'Português' }).click()
-  await expect(page).toHaveURL(/\/pt\/docs\/components\/routes/)
+  await expect(page).toHaveURL(/localhost:\d+\/docs\/components\/routes/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.getByRole('heading', { level: 1, name: 'Rotas' })).toBeVisible()
 
   await page.getByRole('link', { name: 'Arcos', exact: true }).first().click()
-  await expect(page).toHaveURL(/\/pt\/docs\/components\/arcs/)
+  await expect(page).toHaveURL(/localhost:\d+\/docs\/components\/arcs/)
 
   await page.getByRole('link', { name: 'English' }).click()
-  await expect(page).toHaveURL(/localhost:\d+\/docs\/components\/arcs/)
+  await expect(page).toHaveURL(/\/en\/docs\/components\/arcs/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
 test('searches in the language of the page', async ({ page }) => {
-  await page.goto('/pt')
+  await page.goto('/')
   await ready(page, 'maplibre')
   await page.keyboard.press('Control+k')
 
@@ -443,10 +443,10 @@ test('searches in the language of the page', async ({ page }) => {
   await expect(dialog.getByRole('option').first()).toContainText(/arrast/i)
 
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/pt\/docs\/components\/markers/)
+  await expect(page).toHaveURL(/localhost:\d+\/docs\/components\/markers/)
 })
 
 test('keeps one address for the default language', async ({ page }) => {
-  await page.goto('/en/docs')
+  await page.goto('/pt/docs')
   await expect(page).toHaveURL(/localhost:\d+\/docs$/)
 })

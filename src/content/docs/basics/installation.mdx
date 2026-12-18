@@ -1,27 +1,27 @@
 ---
-title: Installation
-description: Add the registry once, then install an engine with one command.
+title: Instalação
+description: Adicione o registry uma vez e depois instale uma engine com um comando.
 ---
 
-You need a React project with Tailwind CSS v4 and shadcn/ui. If you do not have shadcn/ui yet, start with this:
+Você precisa de um projeto React com Tailwind CSS v4 e shadcn/ui. Se ainda não tem o shadcn/ui, comece com isto:
 
 <ShadcnInit />
 
-## Add the registry
+## Adicione o registry
 
-This writes the address of the registry in your `components.json`. You do it once.
+Isto escreve o endereço do registry no seu `components.json`. Você faz uma vez só.
 
 <RegistryAdd />
 
-## Install an engine
+## Instale uma engine [#install-an-engine]
 
-Choose the engine to see its packages, its keys and what is left to do. The choice also changes the maps of this site.
+Escolha a engine para ver os pacotes, as chaves e o que falta fazer. A escolha também muda os mapas deste site.
 
 <EngineSetup />
 
-## Show a map
+## Mostre um mapa
 
-Give the map a height, because it fills the box you put it in.
+Dê uma altura ao mapa, porque ele preenche a caixa onde você coloca.
 
 ```tsx title="app/page.tsx"
 import { Map } from '@/components/map/map'
@@ -29,34 +29,34 @@ import { MapControls } from '@/components/map/map-controls'
 
 export default function Page() {
   return (
-    <Map label="Lisbon" center={[-9.14, 38.72]} zoom={11} className="h-96">
+    <Map label="Lisboa" center={[-9.14, 38.72]} zoom={11} className="h-96">
       <MapControls />
     </Map>
   )
 }
 ```
 
-Coordinates are always longitude first, then latitude.
+As coordenadas são sempre longitude primeiro, depois latitude.
 
-## Change the engine later
+## Troque a engine depois
 
-Install only the adapter, then edit `lib/map-engine.ts`.
+Instale só o adaptador e edite `lib/map-engine.ts`.
 
 <Install item="engine-leaflet" />
 
 <EngineFile id="leaflet" />
 
 <Warning>
-  Do not install a second `setup` item to change engines. It replaces `lib/map-engine.ts` and your
-  options in it. The `engine` items never touch that file.
+  Não instale um segundo item `setup` para trocar de engine. Ele substitui `lib/map-engine.ts` e as
+  suas opções nesse arquivo. Os itens `engine` nunca tocam nele.
 </Warning>
 
-## Outside of Next.js
+## Fora do Next.js
 
-The `setup-mapbox` and `setup-google` items read `process.env.NEXT_PUBLIC_*`. In Vite, change those lines to `import.meta.env.VITE_*`. MapLibre also needs its worker file there, see [Web Worker](/docs/guides/web-worker).
+Os itens `setup-mapbox` e `setup-google` leem `process.env.NEXT_PUBLIC_*`. No Vite, troque essas linhas por `import.meta.env.VITE_*`. O MapLibre também precisa do arquivo do worker ali, veja [Web Worker](/docs/guides/web-worker).
 
-## The result
+## O resultado
 
-This is what you should see. Open the code to copy it.
+É isto que você deve ver. Abra o código para copiar.
 
 <Example name="map-basic" />

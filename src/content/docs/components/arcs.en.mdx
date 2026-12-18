@@ -1,0 +1,26 @@
+---
+title: Arcs
+description: Curved lines that connect two places.
+---
+
+## Simple arcs
+
+The curve is calculated in plain TypeScript, so it is the same in every engine. It takes the short way across the 180th meridian. Give each arc its own color, and use `projection="globe"` for long distances. Leaflet and Google Maps show the same arcs on a flat map.
+
+<Example name="arc-basic" />
+
+## Interactive arcs
+
+Choose a region to see its latency to the others. The color says if a link is fast, and the number on the arc says it without color. That number sits at `pointAlong(arcPath(from, to), 0.68)`. Lines only react to the pointer, so the markers and the buttons below the map offer the same choice to the keyboard.
+
+<Example name="arc-interactive" />
+
+## Animated arcs
+
+`arcPath` returns a normal path, so `RouteProgress` and `RouteMarker` work on it. Movement that lasts more than five seconds needs a button to pause it.
+
+<Example name="arc-animated" />
+
+## Props
+
+<PropsTable of="MapArc" />

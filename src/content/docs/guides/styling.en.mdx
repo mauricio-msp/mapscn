@@ -1,0 +1,38 @@
+---
+title: Styling
+description: Use your tokens in markers, lines and areas.
+---
+
+A map has three layers, and each one takes its style from a different place.
+
+| Layer                               | How to style it                                         |
+| ----------------------------------- | ------------------------------------------------------- |
+| Markers, popups, tooltips, controls | Tailwind classes and shadcn tokens, through `className` |
+| Lines, areas and points             | Color props that accept a token name                    |
+| Basemap                             | Options of the engine, in `lib/map-engine.ts`           |
+
+## Markers and popups
+
+They are HTML. Pass any class:
+
+```tsx
+<MarkerContent className="rounded-full bg-chart-2 px-2 py-1 text-white">12 min</MarkerContent>
+```
+
+## Lines and areas
+
+Map libraries draw on a canvas and do not understand `var()` or `oklch()`. Give the name of the token and the component converts it to `rgb()`, again after every theme change:
+
+```tsx
+<MapRoute path={path} color="--chart-2" />
+```
+
+Any CSS color works too, such as `color="#3b82f6"`. Thin lines get lost over a detailed basemap, so prefer vivid colors.
+
+<Example name="route-options" />
+
+For your own layers, call `readToken('--chart-2')` from `@/components/map/token`.
+
+## Dark mode
+
+`Map` follows the `dark` class or the `data-theme` attribute of the page. Use the `theme` prop to fix one theme. Google reads the theme only when a map is created, so its map is created again and keeps the same view.

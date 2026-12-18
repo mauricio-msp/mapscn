@@ -1,35 +1,35 @@
 ---
-title: Markers
-description: HTML elements attached to a place, with labels, tooltips, popups and dragging.
+title: Marcadores
+description: Elementos HTML presos a um lugar, com rótulos, tooltips, popups e arrasto.
 ---
 
-## Markers with a label
+## Marcadores com rótulo
 
-A marker with an action is a real button with the name you give in `label`. A marker without an action never takes focus.
+Um marcador com ação é um botão de verdade, com o nome que você passa em `label`. Um marcador sem ação nunca recebe foco.
 
 <Example name="marker-basic" />
 
-A tooltip appears on hover and on focus. Touch screens have no hover, so never put information only there.
+Um tooltip aparece no hover e no foco. Telas de toque não têm hover, então nunca coloque uma informação só ali.
 
-## Rich popup
+## Popup completo
 
-`MarkerContent` replaces the default pin. `MarkerPopup` turns the marker into a button that opens it. Escape closes the popup and focus goes back to the marker. Only one popup stays open at a time.
+`MarkerContent` substitui o pino padrão. `MarkerPopup` transforma o marcador em um botão que abre o popup. Escape fecha o popup e o foco volta para o marcador. Só um popup fica aberto por vez.
 
 <Example name="marker-popup" />
 
-Add `arrow` to `MarkerPopup` to point at the marker and to choose the side that has room. The [Popups](/docs/components/popups) page shows it working.
+Adicione `arrow` ao `MarkerPopup` para ele apontar para o marcador e escolher o lado com espaço. A página de [Popups](/docs/components/popups) mostra isso funcionando.
 
-## Draggable marker
+## Marcador arrastável
 
-There are three ways to move it: drag, use the arrow keys, or activate the marker and then click a place. The last one covers people who cannot drag.
+Há três formas de mover: arrastar, usar as setas, ou ativar o marcador e depois clicar em um lugar. A última atende quem não consegue arrastar.
 
 <Example name="marker-draggable" />
 
-The click option needs a marker without `onClick` and without a popup, since the click is already taken there.
+A opção de clique exige um marcador sem `onClick` e sem popup, já que ali o clique tem outro uso.
 
-## Many markers
+## Muitos marcadores
 
-Each marker is an HTML element. Above a few hundred, use [Clusters](/docs/components/clusters) or draw [points in one layer](/docs/guides/native-api).
+Cada marcador é um elemento HTML. Acima de algumas centenas, use [Clusters](/docs/components/clusters) ou desenhe [pontos em uma camada](/docs/guides/native-api).
 
 ## Props
 

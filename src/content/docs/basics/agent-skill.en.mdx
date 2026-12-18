@@ -1,0 +1,22 @@
+---
+title: Agent Skill
+description: Teach your coding agent to use these components without guessing.
+---
+
+Coding agents know the older map libraries well, so they tend to mix `[lat, lng]` pairs or vendor calls into your components. The skill is a short file with the rules, the component list and the common mistakes.
+
+## Install
+
+Copy the file to the skills folder of your agent. For Claude Code, that is `.claude/skills/map-components/SKILL.md` in your project.
+
+<SkillDownload />
+
+## For other tools
+
+The file [llms.txt](/llms.txt) lists every page of this documentation with a short description. Give its address to any assistant that can read the web.
+
+## What to ask for
+
+With the skill installed, ask for "a map with a popup where I click". The answer should look like this.
+
+<Example name="popup-place" />

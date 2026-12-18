@@ -1,0 +1,48 @@
+---
+title: Controls
+description: Zoom, compass, location and full screen buttons.
+---
+
+## All controls
+
+Each button is optional. The compass only appears when the engine can rotate, so it is missing in Leaflet.
+
+<Example name="controls" />
+
+The location button asks for permission only when someone presses it. The result, found or denied, is announced to screen readers.
+
+## User location
+
+After permission, the map flies to the user and draws a pulsing dot with the accuracy around it. The dot follows the device. Activate it to see the position, the accuracy and the next sunset or sunrise, plus altitude and speed when the device reports them. **Hide** removes the dot and stops reading the location.
+
+Everything is calculated in the browser. No location leaves the page, unless you send it from `onLocate`.
+
+To draw the dot without the controls, pass your own reading:
+
+```tsx
+import { MapUserLocation } from '@/components/map/map-user-location'
+
+;<MapUserLocation position={position}>
+  <p>Your own content, such as an address</p>
+</MapUserLocation>
+```
+
+## Your own controls
+
+`MapControls` uses only `useMap()`. Copy its file or write a new one:
+
+```tsx
+function NorthButton() {
+  const map = useMap()
+
+  if (!map?.camera3d) return null
+
+  return <button onClick={() => map.camera3d?.reset()}>Face north</button>
+}
+```
+
+## Props
+
+<PropsTable of="MapControls" />
+
+<PropsTable of="MapUserLocation" />

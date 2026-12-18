@@ -6,7 +6,7 @@ import sharp from 'sharp'
 import { blockNames } from '../src/lib/blocks.ts'
 import { enginesOf, exampleNames, type ExampleName } from '../src/lib/examples.ts'
 
-const base = process.env.BASE_URL ?? 'http://localhost:3000'
+const base = process.env.BASE_URL ?? 'http://localhost:3000/en'
 const themes = (['light', 'dark'] as const).filter(
   (theme) => !process.env.THEME || process.env.THEME === theme,
 )

@@ -1,40 +1,40 @@
 ---
-title: Basemaps
-description: Streets, satellite, terrain or nothing at all. Choose the type of map and who serves it.
+title: Mapas base
+description: Ruas, satélite, relevo ou nada. Escolha o tipo de mapa e quem serve ele.
 ---
 
-The basemap is the picture below your data. You choose it once, in `lib/map-engine.ts`, and every map of your project uses it. The default needs no key, so you can start right away and decide later.
+O mapa base é a imagem abaixo dos seus dados. Você escolhe uma vez, em `lib/map-engine.ts`, e todo mapa do projeto usa. O padrão não precisa de chave, então dá para começar agora e decidir depois.
 
-## Types of map
+## Tipos de mapa
 
-| Type            | What it shows                         | Good for                                   |
-| --------------- | ------------------------------------- | ------------------------------------------ |
-| Minimal         | Soft streets and few names            | Dashboards, where your data must stand out |
-| Streets         | Roads, places and names in full color | Store locators, deliveries and directions  |
-| Buildings in 3D | Streets with the height of buildings  | Real estate, city tours and presentations  |
-| Satellite       | Photos from planes and satellites     | Farming, construction and property         |
-| Topographic     | Relief, contour lines and trails      | Hiking, outdoor sports and environment     |
-| Cycling         | Bike lanes, slopes and surfaces       | Bike routes and shared bikes               |
-| Blank           | Nothing, only what you draw           | World maps of values, dot maps and globes  |
+| Tipo        | O que mostra                         | Bom para                                       |
+| ----------- | ------------------------------------ | ---------------------------------------------- |
+| Mínimo      | Ruas suaves e poucos nomes           | Dashboards, onde os seus dados devem aparecer  |
+| Ruas        | Vias, lugares e nomes em cores vivas | Localizadores de lojas, entregas e trajetos    |
+| Prédios 3D  | Ruas com a altura dos prédios        | Imóveis, passeios e apresentações              |
+| Satélite    | Fotos de aviões e satélites          | Agricultura, construção e terrenos             |
+| Topográfico | Relevo, curvas de nível e trilhas    | Trilhas, esportes ao ar livre e meio ambiente  |
+| Ciclismo    | Ciclovias, inclinações e pisos       | Rotas de bicicleta e bicicletas compartilhadas |
+| Vazio       | Nada, só o que você desenha          | Mapas-múndi de valores, pontos e globos        |
 
-Change the type to compare them in the same place. Each option is another `maplibre()` engine, passed to `Map` in the `engine` prop.
+Troque o tipo para comparar no mesmo lugar. Cada opção é outra engine `maplibre()`, passada para `Map` na prop `engine`.
 
 <Example name="basemap-styles" />
 
-## Default
+## Padrão
 
-Without options, each engine starts with a quiet map that follows the light and dark theme.
+Sem opções, cada engine começa com um mapa discreto que segue o tema claro e escuro.
 
-| Engine      | Light                | Dark                                   | Key |
-| ----------- | -------------------- | -------------------------------------- | --- |
-| MapLibre    | OpenFreeMap Positron | OpenFreeMap Dark                       | No  |
-| Leaflet     | OpenStreetMap tiles  | The same tiles, darkened with a filter | No  |
-| Mapbox      | Mapbox Light         | Mapbox Dark                            | Yes |
-| Google Maps | Google roadmap       | The dark color scheme of Google        | Yes |
+| Engine      | Claro                  | Escuro                                  | Chave |
+| ----------- | ---------------------- | --------------------------------------- | ----- |
+| MapLibre    | OpenFreeMap Positron   | OpenFreeMap Dark                        | Não   |
+| Leaflet     | Tiles do OpenStreetMap | Os mesmos tiles, escurecidos com filtro | Não   |
+| Mapbox      | Mapbox Light           | Mapbox Dark                             | Sim   |
+| Google Maps | Mapa de ruas do Google | O esquema de cores escuro do Google     | Sim   |
 
-## Styles in MapLibre
+## Estilos no MapLibre
 
-Pass the address of any [style file](https://maplibre.org/maplibre-style-spec/), one for each theme.
+Passe o endereço de qualquer [arquivo de estilo](https://maplibre.org/maplibre-style-spec/), um para cada tema.
 
 ```ts title="lib/map-engine.ts"
 export const mapEngine = maplibre({
@@ -43,21 +43,21 @@ export const mapEngine = maplibre({
 })
 ```
 
-OpenFreeMap has five styles, all without a key:
+O OpenFreeMap tem cinco estilos, todos sem chave:
 
-| Style      | Look                                     |
-| ---------- | ---------------------------------------- |
-| `positron` | Minimal and light. The default           |
-| `dark`     | Minimal and dark. The default            |
-| `bright`   | Streets in full color                    |
-| `liberty`  | Streets with buildings in 3D when tilted |
-| `fiord`    | Dark blue                                |
+| Estilo     | Aparência                               |
+| ---------- | --------------------------------------- |
+| `positron` | Mínimo e claro. O padrão                |
+| `dark`     | Mínimo e escuro. O padrão               |
+| `bright`   | Ruas em cores vivas                     |
+| `liberty`  | Ruas com prédios em 3D quando inclinado |
+| `fiord`    | Azul escuro                             |
 
-Photos and other images that come as tiles need a small style object around them. The example above has one for satellite.
+Fotos e outras imagens que vêm em tiles precisam de um pequeno objeto de estilo em volta. O exemplo acima tem um para satélite.
 
-## Tiles in Leaflet
+## Tiles no Leaflet
 
-Leaflet uses images. Pass the address with `{z}`, `{x}` and `{y}`, the credits that the provider asks for, and the highest zoom that it serves.
+O Leaflet usa imagens. Passe o endereço com `{z}`, `{x}` e `{y}`, os créditos que o fornecedor pede e o maior zoom que ele serve.
 
 ```ts title="lib/map-engine.ts"
 export const mapEngine = leaflet({
@@ -67,13 +67,13 @@ export const mapEngine = leaflet({
 })
 ```
 
-Without `dark`, a CSS filter darkens the light tiles. Pass the same address in both to keep the real colors, as you want with photos.
+Sem `dark`, um filtro CSS escurece os tiles claros. Passe o mesmo endereço nos dois para manter as cores reais, como convém com fotos.
 
 <Example name="basemap-tiles" />
 
-## Styles in Mapbox
+## Estilos no Mapbox
 
-Use the address of a style from Mapbox or from your own account. Mapbox still serves its classic styles, but no longer develops them.
+Use o endereço de um estilo do Mapbox ou da sua própria conta. O Mapbox ainda serve os estilos clássicos, mas não desenvolve mais eles.
 
 ```ts title="lib/map-engine.ts"
 export const mapEngine = mapbox({
@@ -83,42 +83,42 @@ export const mapEngine = mapbox({
 })
 ```
 
-The [list of styles](https://docs.mapbox.com/map-styles/reference/) also has outdoors, satellite and navigation.
+A [lista de estilos](https://docs.mapbox.com/map-styles/reference/) também tem ar livre, satélite e navegação.
 
-## Styles in Google Maps
+## Estilos no Google Maps
 
-Google styles live in the cloud. Create a [map ID](https://developers.google.com/maps/documentation/get-map-id), style it in the console and pass it as `mapId`.
+Os estilos do Google ficam na nuvem. Crie um [map ID](https://developers.google.com/maps/documentation/get-map-id), defina o estilo no console e passe em `mapId`.
 
-## Blank
+## Vazio
 
-With `blank` there is no provider, no key and no request for tiles. Build the map in three layers:
+Com `blank` não há fornecedor, chave nem requisição de tiles. Monte o mapa em três camadas:
 
-1. **Land.** `MapGeoJSON` with the countries in a quiet color, or `MapDots` for a dotted look.
-2. **Data.** A strong color for the countries that matter, or arcs and clusters on top.
-3. **Names.** A few markers, since a blank map has no labels.
+1. **Terra.** `MapGeoJSON` com os países em uma cor discreta, ou `MapDots` para um visual pontilhado.
+2. **Dados.** Uma cor forte para os países que importam, ou arcos e clusters por cima.
+3. **Nomes.** Alguns marcadores, já que um mapa vazio não tem rótulos.
 
 <Example name="basemap-blank" />
 
-## Providers
+## Fornecedores
 
-Conditions checked in December 2026. Read the page of the provider before you publish, because prices and terms change.
+Condições conferidas em dezembro de 2026. Leia a página do fornecedor antes de publicar, porque preços e termos mudam.
 
-| Provider                                                                    | Types                                                         | Key                       | Commercial use                                         |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------- | ------------------------------------------------------ |
-| [OpenFreeMap](https://openfreemap.org/)                                     | Minimal, streets, 3D                                          | No                        | Yes. No guarantee that it stays online                 |
-| [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/) | Streets                                                       | No                        | Light use only. Access can be blocked without notice   |
-| [OpenTopoMap](https://opentopomap.org/about)                                | Topographic                                                   | No                        | Yes, with light use. No guarantee                      |
-| [CyclOSM](https://github.com/cyclosm/cyclosm-cartocss-style)                | Cycling                                                       | No                        | Follows the tile policy of OpenStreetMap               |
-| [USGS](https://basemap.nationalmap.gov/)                                    | Satellite and topographic, detailed only in the United States | No                        | Public domain data                                     |
-| [CARTO](https://docs.carto.com/faqs/carto-basemaps)                         | Minimal, streets                                              | Free. Required for images | Free up to 1 million requests a month                  |
-| [MapTiler](https://www.maptiler.com/cloud/pricing/)                         | Streets, satellite, outdoor and others                        | Yes                       | Paid plans. The free one is for tests and personal use |
-| [Stadia Maps](https://stadiamaps.com/pricing)                               | Minimal, outdoors, satellite, artistic                        | Yes                       | Paid plans. The free one does not allow it             |
-| [EOxCloudless](https://cloudless.eox.at/documentation/license)              | Satellite of the whole world                                  | No                        | Needs a license from EOX                               |
-| [Protomaps](https://docs.protomaps.com/)                                    | Minimal, streets                                              | No, you host the file     | Yes, with credit to OpenStreetMap                      |
+| Fornecedor                                                                     | Tipos                                                    | Chave                       | Uso comercial                                        |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------- | --------------------------- | ---------------------------------------------------- |
+| [OpenFreeMap](https://openfreemap.org/)                                        | Mínimo, ruas, 3D                                         | Não                         | Sim. Sem garantia de ficar no ar                     |
+| [Tiles do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) | Ruas                                                     | Não                         | Só uso leve. O acesso pode ser bloqueado sem aviso   |
+| [OpenTopoMap](https://opentopomap.org/about)                                   | Topográfico                                              | Não                         | Sim, com uso leve. Sem garantia                      |
+| [CyclOSM](https://github.com/cyclosm/cyclosm-cartocss-style)                   | Ciclismo                                                 | Não                         | Segue a política de tiles do OpenStreetMap           |
+| [USGS](https://basemap.nationalmap.gov/)                                       | Satélite e topográfico, detalhados só nos Estados Unidos | Não                         | Dados em domínio público                             |
+| [CARTO](https://docs.carto.com/faqs/carto-basemaps)                            | Mínimo, ruas                                             | Grátis. Exigida em imagens  | Grátis até 1 milhão de requisições por mês           |
+| [MapTiler](https://www.maptiler.com/cloud/pricing/)                            | Ruas, satélite, ar livre e outros                        | Sim                         | Planos pagos. O gratuito é para testes e uso pessoal |
+| [Stadia Maps](https://stadiamaps.com/pricing)                                  | Mínimo, ar livre, satélite, artístico                    | Sim                         | Planos pagos. O gratuito não permite                 |
+| [EOxCloudless](https://cloudless.eox.at/documentation/license)                 | Satélite do mundo inteiro                                | Não                         | Precisa de uma licença da EOX                        |
+| [Protomaps](https://docs.protomaps.com/)                                       | Mínimo, ruas                                             | Não, você hospeda o arquivo | Sim, com crédito ao OpenStreetMap                    |
 
-## Before you publish
+## Antes de publicar
 
-- **Estimate the requests.** One visit loads dozens of tiles. Compare that with the free amount of the provider.
-- **Keep the credits.** The map opens with them visible, and the info button folds them. Do not cover them or the button with your own elements. The credits of Google Maps have no button, because its terms do not let you hide them.
-- **Restrict your key.** Keys in the browser are public. Limit yours to your domains in the account page of the provider.
-- **Have a second option.** Free services have no guarantee. Changing the provider is one line in `lib/map-engine.ts`.
+- **Estime as requisições.** Uma visita carrega dezenas de tiles. Compare com a cota gratuita do fornecedor.
+- **Mantenha os créditos.** O mapa abre com eles visíveis, e o botão de informação recolhe. Não cubra os créditos nem o botão com elementos seus. Os créditos do Google Maps não têm botão, porque os termos não permitem esconder.
+- **Restrinja a sua chave.** Chaves no navegador são públicas. Limite a sua aos seus domínios na página da conta do fornecedor.
+- **Tenha uma segunda opção.** Serviços gratuitos não dão garantia. Trocar de fornecedor é uma linha em `lib/map-engine.ts`.

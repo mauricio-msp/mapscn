@@ -1,35 +1,35 @@
 ---
-title: Controls
-description: Zoom, compass, location and full screen buttons.
+title: Controles
+description: Botões de zoom, bússola, localização e tela cheia.
 ---
 
-## All controls
+## Todos os controles
 
-Each button is optional. The compass only appears when the engine can rotate, so it is missing in Leaflet.
+Cada botão é opcional. A bússola só aparece quando a engine consegue girar, então não existe no Leaflet.
 
 <Example name="controls" />
 
-The location button asks for permission only when someone presses it. The result, found or denied, is announced to screen readers.
+O botão de localização só pede permissão quando alguém aperta. O resultado, encontrado ou negado, é anunciado para leitores de tela.
 
-## User location
+## Localização do usuário
 
-After permission, the map flies to the user and draws a pulsing dot with the accuracy around it. The dot follows the device. Activate it to see the position, the accuracy and the next sunset or sunrise, plus altitude and speed when the device reports them. **Hide** removes the dot and stops reading the location.
+Depois da permissão, o mapa voa até o usuário e desenha um ponto pulsante com a precisão ao redor. O ponto segue o aparelho. Ative para ver a posição, a precisão e o próximo pôr ou nascer do sol, além de altitude e velocidade quando o aparelho informa. **Hide** remove o ponto e para de ler a localização.
 
-Everything is calculated in the browser. No location leaves the page, unless you send it from `onLocate`.
+Tudo é calculado no navegador. Nenhuma localização sai da página, a menos que você envie em `onLocate`.
 
-To draw the dot without the controls, pass your own reading:
+Para desenhar o ponto sem os controles, passe a sua própria leitura:
 
 ```tsx
 import { MapUserLocation } from '@/components/map/map-user-location'
 
 ;<MapUserLocation position={position}>
-  <p>Your own content, such as an address</p>
+  <p>Seu próprio conteúdo, como um endereço</p>
 </MapUserLocation>
 ```
 
-## Your own controls
+## Seus próprios controles
 
-`MapControls` uses only `useMap()`. Copy its file or write a new one:
+`MapControls` usa só `useMap()`. Copie o arquivo dele ou escreva um novo:
 
 ```tsx
 function NorthButton() {
@@ -37,7 +37,7 @@ function NorthButton() {
 
   if (!map?.camera3d) return null
 
-  return <button onClick={() => map.camera3d?.reset()}>Face north</button>
+  return <button onClick={() => map.camera3d?.reset()}>Apontar para o norte</button>
 }
 ```
 

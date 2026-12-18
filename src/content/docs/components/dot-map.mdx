@@ -1,33 +1,33 @@
 ---
-title: Dot Map
-description: Areas filled with a regular grid of dots.
+title: Mapa de Pontos
+description: Áreas preenchidas com uma grade regular de pontos.
 ---
 
-The examples use country borders from [Natural Earth](https://www.naturalearthdata.com/), which are in the public domain.
+Os exemplos usam fronteiras do [Natural Earth](https://www.naturalearthdata.com/), que estão em domínio público.
 
-## World in dots
+## Mundo em pontos
 
 <Example name="dots-basic" />
 
-## Highlighted countries
+## Países em destaque
 
-`styleFeature` receives the country of each dot. The names below the map repeat what the color says.
+`styleFeature` recebe o país de cada ponto. Os nomes abaixo do mapa repetem o que a cor diz.
 
 <Example name="dots-highlight" />
 
-## Globe
+## Globo
 
-Use `grid="sphere"` with a globe. It removes dots near the poles, where a flat grid would crowd them.
+Use `grid="sphere"` com um globo. Isso remove pontos perto dos polos, onde uma grade plana ficaria amontoada.
 
 <Example name="dots-globe" />
 
-## Your own areas
+## Suas próprias áreas
 
-Cut areas at the 180th meridian, as the [GeoJSON standard](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.9) asks. An area that jumps from 180 to -180 fills a band around the whole world. Some TopoJSON files come without that cut.
+Corte as áreas no meridiano 180, como pede o [padrão GeoJSON](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.9). Uma área que pula de 180 para -180 preenche uma faixa em volta do mundo inteiro. Alguns arquivos TopoJSON vêm sem esse corte.
 
-## Cost
+## Custo
 
-A smaller `spacing` grows fast: half the distance means four times the dots.
+Um `spacing` menor cresce rápido: metade da distância significa quatro vezes mais pontos.
 
 ## Props
 
