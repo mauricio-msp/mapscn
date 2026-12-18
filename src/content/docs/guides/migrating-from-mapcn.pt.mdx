@@ -1,0 +1,51 @@
+---
+title: Migrando do mapcn
+description: Componentes e props equivalentes.
+---
+
+O [mapcn](https://www.mapcn.dev/) tem um conjunto parecido de componentes, feito para MapLibre. Os nomes aqui são quase todos iguais. A maior mudança é que as props não usam mais tipos do MapLibre, porque precisam funcionar em quatro engines.
+
+## Componentes
+
+| mapcn                                                          | Aqui                                       |
+| -------------------------------------------------------------- | ------------------------------------------ |
+| `Map`                                                          | `Map`, com `label` obrigatório             |
+| `MapControls`                                                  | `MapControls`                              |
+| `MapMarker`                                                    | `MapMarker`                                |
+| `MarkerContent`, `MarkerLabel`, `MarkerPopup`, `MarkerTooltip` | Mesmos nomes                               |
+| `MapPopup`                                                     | `MapPopup`, com `label` obrigatório        |
+| `MapRoute`, `RouteProgress`, `RouteMarker`                     | Mesmos nomes, como irmãos em vez de filhos |
+| `MapArc`                                                       | `MapArc`, um para cada conexão             |
+| `MapGeoJSON`                                                   | `MapGeoJSON`                               |
+| `MapDots`                                                      | `MapDots`                                  |
+| `MapClusterLayer`                                              | `MapCluster`                               |
+| Sem equivalente                                                | `MapList`                                  |
+
+## Props
+
+| Onde                | mapcn                                                     | Aqui                                        |
+| ------------------- | --------------------------------------------------------- | ------------------------------------------- |
+| Mapa                | `styles`                                                  | Opções da engine em `lib/map-engine.ts`     |
+| Mapa                | Opções do MapLibre, como `pitch`                          | `useMap()` e `useNativeMap()`               |
+| Controles           | `showZoom`, `showCompass`, `showLocate`, `showFullscreen` | `zoom`, `compass`, `locate`, `fullscreen`   |
+| Marcadores, popups  | `longitude`, `latitude`                                   | `at={[lng, lat]}`                           |
+| Rótulo do marcador  | `position`                                                | `side`                                      |
+| Arrasto do marcador | `onDragEnd({ lng, lat })`                                 | `onDragEnd([lng, lat])`                     |
+| Rotas               | `coordinates`, `dashArray`                                | `path`, `dash`                              |
+| Rotas               | `active`                                                  | `front`                                     |
+| Marcador de rota    | `at`                                                      | `progress`, de 0 a 1                        |
+| Arcos               | `data` com uma lista                                      | `from` e `to` em cada `MapArc`              |
+| Arcos, áreas        | `paint`, `fillPaint`, `linePaint`                         | `color`, `width`, `fill`, `stroke` e outras |
+| Clusters            | `data`, `clusterRadius`, `clusterMaxZoom`                 | `items`, `radius`, `maxZoom`                |
+
+Um marcador com popup fica assim depois da mudança:
+
+<Example name="marker-popup" />
+
+## Passos
+
+1. Instale um item `setup`. Ele escreve em `components/map`, então os dois podem conviver.
+2. Troque os imports de uma tela de `@/components/ui/map` para os arquivos novos.
+3. Adicione `label` a cada `Map`. O TypeScript mostra onde falta.
+4. Código que usava o objeto do MapLibre de `useMap` passa para `useNativeMap`.
+5. Remova o arquivo antigo quando nenhuma tela usar mais.

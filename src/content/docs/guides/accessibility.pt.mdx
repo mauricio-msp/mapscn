@@ -1,0 +1,32 @@
+---
+title: Acessibilidade
+description: O que os componentes fazem e o que só você pode fazer.
+---
+
+A meta é WCAG 2.2 AA. Estes comportamentos têm testes que rodam em um navegador real com MapLibre e Leaflet. Testes automáticos não substituem pessoas com deficiência usando a sua página.
+
+## O que já vem pronto
+
+- O mapa é uma região com o nome que você passa em `label`.
+- As setas movem o mapa, e `+` e `-` controlam o zoom. Tab sempre sai do mapa.
+- Em tela de toque, um dedo rola a página, e o mapa avisa que precisa de dois. Com mouse, a roda dá zoom no mapa, a menos que você defina `gestures="cooperative"`.
+- Marcadores com ação são botões. O foco segue a ordem dos seus dados, e um marcador fora da tela é trazido para dentro.
+- Popups abrem com clique, Enter ou Espaço. Escape fecha e devolve o foco.
+- Um marcador arrastável também se move com as setas, ou com dois cliques.
+- Com movimento reduzido, o mapa se move sem animação.
+- Os controles do mapa têm pelo menos 36 pixels.
+
+## O que depende de você
+
+- **Escreva nomes úteis.** "Mapa" não diz nada. "Lojas em Lisboa" diz.
+- **Adicione uma lista.** Linhas, áreas, pontos e clusters não existem para um leitor de tela. [MapList](/docs/components/list) mostra os mesmos itens em texto.
+- **Não dependa da cor.** Adicione texto, forma ou espessura. O [exemplo de rota](/docs/components/routes) usa largura e botões de opção.
+- **Repita as ações do ponteiro.** Clicar em uma linha ou área só funciona com um ponteiro. Ofereça a mesma ação em um botão.
+- **Permita pausar o que se move.** Tudo que se move sozinho por mais de cinco segundos precisa de um botão de pausa.
+- **Confira o contraste nos dois temas.** Linhas e áreas ficam sobre um mapa base que você escolhe.
+
+## Teste com o teclado
+
+Aperte Tab para chegar ao marcador, Enter para abrir e Escape para fechar. Coloque o foco no próprio mapa para mover com as setas.
+
+<Example name="marker-popup" />

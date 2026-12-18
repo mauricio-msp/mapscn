@@ -1,0 +1,36 @@
+---
+title: Routes
+description: Lines, the part already traveled, and a marker that follows the line.
+---
+
+The components draw a path that you already have. This page uses answers of the public OSRM server saved in a file, because that server is a demo and not for production.
+
+## Route
+
+<Example name="route-basic" />
+
+## Progress
+
+`progress` goes from 0 to 1 and is measured by distance, not by the number of points. `RouteMarker` uses the same value, so both always agree.
+
+<Example name="route-progress" />
+
+## Choose a route
+
+Clicking a line only works with a pointer. The radio buttons offer the same choice to everyone, and the selected line is also thicker, so color is not the only sign.
+
+<Example name="route-options" />
+
+## Props
+
+### MapRoute
+
+<PropsTable of="MapRoute" />
+
+### RouteProgress
+
+<PropsTable of="RouteProgress" />
+
+### RouteMarker
+
+<PropsTable of="RouteMarker" />

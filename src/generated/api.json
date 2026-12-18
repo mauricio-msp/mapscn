@@ -1,0 +1,896 @@
+{
+  "MapArc": {
+    "file": "map-arc.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "from",
+        "type": "LngLat",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "to",
+        "type": "LngLat",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "curvature",
+        "type": "number",
+        "required": false,
+        "default": "0.2",
+        "description": "Height of the curve relative to its length. A negative value bends it to the other side."
+      },
+      {
+        "name": "hoverWidth",
+        "type": "number",
+        "required": false,
+        "default": "width + 2",
+        "description": "Width in pixels while the pointer is over the arc. Only used with `onClick` or `onHover`."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "CSS variable name, such as `--primary`, or any CSS color."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "required": false,
+        "default": "2",
+        "description": "Width in pixels."
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "dash",
+        "type": "[number, number]",
+        "required": false,
+        "description": "Dash and gap length in pixels."
+      },
+      {
+        "name": "front",
+        "type": "boolean",
+        "required": false,
+        "description": "Draws the route above the others, for example when it is selected."
+      },
+      {
+        "name": "onClick",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": "Pointer only. Offer the same action in a button or in `MapList`."
+      },
+      {
+        "name": "onHover",
+        "type": "(at: LngLat | null) => void",
+        "required": false,
+        "description": "Pointer only. Receives `null` when the pointer leaves the line."
+      }
+    ]
+  },
+  "MapCluster": {
+    "file": "map-cluster.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": "Keep the same array between renders, since a new one rebuilds the index."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "required": false,
+        "default": "60",
+        "description": "Grouping distance in pixels."
+      },
+      {
+        "name": "maxZoom",
+        "type": "number",
+        "required": false,
+        "default": "14",
+        "description": "Zoom from which nothing is grouped anymore."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "default": "'--primary'",
+        "description": "Color of single points. CSS variable name or any CSS color."
+      },
+      {
+        "name": "pointRadius",
+        "type": "number",
+        "required": false,
+        "default": "6",
+        "description": "Radius of single points in pixels."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: Item) => void",
+        "required": false,
+        "description": "Pointer only. Offer the same action in `MapList`."
+      },
+      {
+        "name": "groupLabel",
+        "type": "(count: number) => string",
+        "required": false,
+        "default": "(count) => `Group of ${count}. Zoom in`",
+        "description": "Accessible name of a group."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapControls": {
+    "file": "map-controls.tsx",
+    "html": true,
+    "props": [
+      {
+        "name": "zoom",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": ""
+      },
+      {
+        "name": "compass",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Resets rotation and pitch. Hidden when the engine cannot rotate."
+      },
+      {
+        "name": "locate",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Finds the user after a click, and follows them with a dot on the map."
+      },
+      {
+        "name": "fullscreen",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Hidden when the browser does not support it."
+      },
+      {
+        "name": "position",
+        "type": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+        "required": false,
+        "default": "'top-right'",
+        "description": ""
+      },
+      {
+        "name": "onLocate",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapDots": {
+    "file": "map-dots.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "data",
+        "type": "FeatureCollection",
+        "required": true,
+        "description": "Polygons to fill. Keep the same object between renders."
+      },
+      {
+        "name": "spacing",
+        "type": "number",
+        "required": false,
+        "default": "2",
+        "description": "Distance between dots, in degrees."
+      },
+      {
+        "name": "grid",
+        "type": "'mercator' | 'sphere'",
+        "required": false,
+        "default": "'mercator'",
+        "description": "Use `sphere` on a globe, so dots do not crowd near the poles."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "default": "'--muted-foreground'",
+        "description": "CSS variable name or any CSS color."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "required": false,
+        "default": "2",
+        "description": "Dot radius in pixels."
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": ""
+      },
+      {
+        "name": "styleFeature",
+        "type": "(feature: Feature) => Partial<PointStyle> | undefined",
+        "required": false,
+        "description": "Changes the dots of single features. Memoize it when there are many dots."
+      },
+      {
+        "name": "onClick",
+        "type": "(feature: Feature, at: LngLat) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onHover",
+        "type": "(feature: Feature | null, at: LngLat | null) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapGeoJSON": {
+    "file": "map-geojson.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "data",
+        "type": "FeatureCollection",
+        "required": true,
+        "description": "Polygons and multipolygons. Keep the same object between renders."
+      },
+      {
+        "name": "fill",
+        "type": "string",
+        "required": false,
+        "default": "'--primary'",
+        "description": "CSS variable name or any CSS color, as in every other color here."
+      },
+      {
+        "name": "fillOpacity",
+        "type": "number",
+        "required": false,
+        "default": "0.2",
+        "description": ""
+      },
+      {
+        "name": "stroke",
+        "type": "string",
+        "required": false,
+        "default": "'--primary'",
+        "description": ""
+      },
+      {
+        "name": "strokeWidth",
+        "type": "number",
+        "required": false,
+        "default": "1.5",
+        "description": ""
+      },
+      {
+        "name": "styleFeature",
+        "type": "(feature: Feature) => Partial<ShapeStyle> | undefined",
+        "required": false,
+        "description": "Changes the style of single features. Memoize it when the collection is large."
+      },
+      {
+        "name": "hoverStyle",
+        "type": "Partial<ShapeStyle>",
+        "required": false,
+        "description": "Style of the feature under the pointer. Define it outside of the component."
+      },
+      {
+        "name": "onClick",
+        "type": "(feature: Feature, at: LngLat) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onHover",
+        "type": "(feature: Feature | null, at: LngLat | null) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapList": {
+    "file": "map-list.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Accessible name of the list, such as \"Stores\"."
+      },
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedId",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: Item) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "zoom",
+        "type": "number",
+        "required": false,
+        "description": "Zoom used when an item is selected. Without it the zoom stays the same."
+      },
+      {
+        "name": "target",
+        "type": "HTMLElement | null",
+        "required": false,
+        "description": "Renders the list in an element outside of the map, always visible. Pass `null` while it is not ready."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapMarker": {
+    "file": "map-marker.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name. Required when the marker has an action."
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Lets people move the marker by dragging, with the arrow keys, or by activating it\nand then clicking a place. The last one needs a marker without `onClick` and popup."
+      },
+      {
+        "name": "onDragEnd",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "at",
+        "type": "LngLat",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "`MarkerContent`, `MarkerLabel`, `MarkerPopup` and `MarkerTooltip`."
+      },
+      {
+        "name": "anchor",
+        "type": "'center' | 'bottom'",
+        "required": false,
+        "default": "'center'",
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "type": "[x: number, y: number]",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapPopup": {
+    "file": "map-popup.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "at",
+        "type": "LngLat",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Accessible name of the popup."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "description": "Adds a close button and the Escape key. Stop rendering the popup when it runs."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Moves focus into the popup when it appears, and back when it closes. Use it when a user action opens the popup."
+      },
+      {
+        "name": "arrow",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Adds an arrow that points at the place. The popup moves to the side of the place that has room, and the arrow follows."
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "required": false,
+        "default": "8",
+        "description": "Space in pixels between the place and the popup. Raise it to clear a marker on the same place."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "MapRoute": {
+    "file": "map-route.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "path",
+        "type": "LngLat[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "default": "'--primary'",
+        "description": "CSS variable name, such as `--primary`, or any CSS color."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "required": false,
+        "default": "4",
+        "description": "Width in pixels."
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": ""
+      },
+      {
+        "name": "dash",
+        "type": "[number, number]",
+        "required": false,
+        "description": "Dash and gap length in pixels."
+      },
+      {
+        "name": "front",
+        "type": "boolean",
+        "required": false,
+        "description": "Draws the route above the others, for example when it is selected."
+      },
+      {
+        "name": "onClick",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": "Pointer only. Offer the same action in a button or in `MapList`."
+      },
+      {
+        "name": "onHover",
+        "type": "(at: LngLat | null) => void",
+        "required": false,
+        "description": "Pointer only. Receives `null` when the pointer leaves the line."
+      }
+    ]
+  },
+  "MapSpin": {
+    "file": "map-spin.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "speed",
+        "type": "number",
+        "required": false,
+        "default": "4",
+        "description": "Degrees per second. A negative value turns to the other side."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Stops the rotation, for example while an item is selected."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MapUserLocation": {
+    "file": "map-user-location.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "position",
+        "type": "UserPosition",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onHide",
+        "type": "() => void",
+        "required": false,
+        "description": "Adds a button to the popup. Stop rendering the dot when it runs."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Extra content at the end of the popup, such as an address from your own service."
+      }
+    ]
+  },
+  "Map": {
+    "file": "map.tsx",
+    "html": true,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Accessible name of the map region."
+      },
+      {
+        "name": "center",
+        "type": "LngLat",
+        "required": false,
+        "default": "[0, 0]",
+        "description": "Initial center. Use `viewport` to control it."
+      },
+      {
+        "name": "zoom",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": "Initial zoom, in the 512px tile scale. Use `viewport` to control it."
+      },
+      {
+        "name": "viewport",
+        "type": "Viewport",
+        "required": false,
+        "description": "Controlled viewport. The map leads during a gesture and reports each frame."
+      },
+      {
+        "name": "onViewportChange",
+        "type": "(viewport: Viewport) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "engine",
+        "type": "MapEngine",
+        "required": false,
+        "default": "mapEngine",
+        "description": "Overrides `@/lib/map-engine`. Create it outside of render, since a new object remounts the map."
+      },
+      {
+        "name": "theme",
+        "type": "Theme",
+        "required": false,
+        "description": "Defaults to the `dark` class or `data-theme` attribute of the page."
+      },
+      {
+        "name": "blank",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Removes the basemap and keeps only your data."
+      },
+      {
+        "name": "projection",
+        "type": "'mercator' | 'globe'",
+        "required": false,
+        "default": "'mercator'",
+        "description": "`globe` only works in engines that have `setProjection`. The others stay flat."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Shows the loading state on top of the map."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": ""
+      },
+      {
+        "name": "gestures",
+        "type": "'cooperative' | 'greedy'",
+        "required": false,
+        "description": "`greedy` zooms with the wheel and pans with one finger. `cooperative` needs Ctrl or Cmd and two fingers.\nBy default a mouse gets `greedy` and a touch screen gets `cooperative`."
+      },
+      {
+        "name": "onClick",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MarkerContent": {
+    "file": "marker-content.tsx",
+    "html": true,
+    "props": []
+  },
+  "MarkerLabel": {
+    "file": "marker-content.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "side",
+        "type": "'top' | 'bottom'",
+        "required": false,
+        "default": "'bottom'",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "MarkerPopup": {
+    "file": "marker-popup.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "side",
+        "type": "'top' | 'bottom'",
+        "required": false,
+        "default": "'top'",
+        "description": ""
+      },
+      {
+        "name": "arrow",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Adds an arrow that points at the marker. The popup leaves `side` when another one has more room, and the arrow follows."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "MarkerTooltip": {
+    "file": "marker-tooltip.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "side",
+        "type": "'top' | 'bottom'",
+        "required": false,
+        "default": "'top'",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "RouteMarker": {
+    "file": "route-marker.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name. Required when the marker has an action."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "`MarkerContent`, `MarkerLabel`, `MarkerPopup` and `MarkerTooltip`."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "required": false,
+        "description": "Lets people move the marker by dragging, with the arrow keys, or by activating it\nand then clicking a place. The last one needs a marker without `onClick` and popup."
+      },
+      {
+        "name": "onDragEnd",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "anchor",
+        "type": "'center' | 'bottom'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "type": "[x: number, y: number]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "path",
+        "type": "LngLat[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "required": true,
+        "description": "Place on the route, from 0 to 1, measured by distance."
+      }
+    ]
+  },
+  "RouteProgress": {
+    "file": "route-progress.tsx",
+    "html": false,
+    "props": [
+      {
+        "name": "progress",
+        "type": "number",
+        "required": true,
+        "description": "Share of the route already traveled, from 0 to 1, measured by distance."
+      },
+      {
+        "name": "path",
+        "type": "LngLat[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "CSS variable name, such as `--primary`, or any CSS color."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "required": false,
+        "description": "Width in pixels."
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "dash",
+        "type": "[number, number]",
+        "required": false,
+        "description": "Dash and gap length in pixels."
+      },
+      {
+        "name": "front",
+        "type": "boolean",
+        "required": false,
+        "description": "Draws the route above the others, for example when it is selected."
+      },
+      {
+        "name": "onClick",
+        "type": "(at: LngLat) => void",
+        "required": false,
+        "description": "Pointer only. Offer the same action in a button or in `MapList`."
+      },
+      {
+        "name": "onHover",
+        "type": "(at: LngLat | null) => void",
+        "required": false,
+        "description": "Pointer only. Receives `null` when the pointer leaves the line."
+      }
+    ]
+  }
+}

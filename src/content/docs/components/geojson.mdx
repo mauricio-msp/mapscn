@@ -1,0 +1,32 @@
+---
+title: GeoJSON
+description: Areas with a fill and an outline, styled for each feature.
+---
+
+## One area
+
+Keep the collection outside of the component, or memoize it. A new object makes the engine read all of it again.
+
+<Example name="geojson-basic" />
+
+## Zones in a city
+
+Put the color in the properties of each feature and read it in `styleFeature`. Here the markers are labels and buttons at the same time.
+
+<Example name="geojson-zones" />
+
+## Values by country
+
+A blank map with a color for each range of values. Add a legend, and show the number on hover and click.
+
+<Example name="geojson-choropleth" />
+
+## Selectable areas
+
+`styleFeature` changes single features and `hoverStyle` reacts to the pointer. Use some transparency, so the basemap stays readable below the areas.
+
+<Example name="geojson-overlay" />
+
+## Props
+
+<PropsTable of="MapGeoJSON" />

@@ -1,0 +1,26 @@
+---
+title: Lista
+description: Os dados do mapa em forma de lista, para quem não consegue usar o mapa.
+---
+
+Linhas, áreas e pontos são desenhos. Um leitor de tela não encontra nenhum deles. `MapList` mostra os mesmos itens como botões, e escolher um centraliza o mapa nele.
+
+## Lista ao lado do mapa
+
+Passe um elemento em `target` para mostrar a lista ali, sempre visível. A lista e os marcadores compartilham a seleção, então um muda o outro.
+
+<Example name="list-basic" />
+
+## Lista dentro do mapa
+
+Sem `target`, a lista abre por um botão no canto do mapa. Use quando não houver espaço ao lado.
+
+```tsx
+<Map label="Lojas">
+  <MapList label="Lojas" items={stores} />
+</Map>
+```
+
+## Props
+
+<PropsTable of="MapList" />

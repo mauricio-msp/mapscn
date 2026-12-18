@@ -1,0 +1,54 @@
+---
+title: Marcadores
+description: Elementos HTML presos a um lugar, com rótulos, tooltips, popups e arrasto.
+---
+
+## Marcadores com rótulo
+
+Um marcador com ação é um botão de verdade, com o nome que você passa em `label`. Um marcador sem ação nunca recebe foco.
+
+<Example name="marker-basic" />
+
+Um tooltip aparece no hover e no foco. Telas de toque não têm hover, então nunca coloque uma informação só ali.
+
+## Popup completo
+
+`MarkerContent` substitui o pino padrão. `MarkerPopup` transforma o marcador em um botão que abre o popup. Escape fecha o popup e o foco volta para o marcador. Só um popup fica aberto por vez.
+
+<Example name="marker-popup" />
+
+Adicione `arrow` ao `MarkerPopup` para ele apontar para o marcador e escolher o lado com espaço. A página de [Popups](/docs/components/popups) mostra isso funcionando.
+
+## Marcador arrastável
+
+Há três formas de mover: arrastar, usar as setas, ou ativar o marcador e depois clicar em um lugar. A última atende quem não consegue arrastar.
+
+<Example name="marker-draggable" />
+
+A opção de clique exige um marcador sem `onClick` e sem popup, já que ali o clique tem outro uso.
+
+## Muitos marcadores
+
+Cada marcador é um elemento HTML. Acima de algumas centenas, use [Clusters](/docs/components/clusters) ou desenhe [pontos em uma camada](/docs/guides/native-api).
+
+## Props
+
+### MapMarker
+
+<PropsTable of="MapMarker" />
+
+### MarkerContent
+
+<PropsTable of="MarkerContent" />
+
+### MarkerLabel
+
+<PropsTable of="MarkerLabel" />
+
+### MarkerPopup
+
+<PropsTable of="MarkerPopup" />
+
+### MarkerTooltip
+
+<PropsTable of="MarkerTooltip" />

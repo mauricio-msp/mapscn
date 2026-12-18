@@ -1,0 +1,18 @@
+---
+title: Clusters
+description: Groups nearby points, and zooms in when someone activates a group.
+---
+
+## Large set of points
+
+This map has 4,730 earthquakes of magnitude 4.7 or more, recorded by the [USGS](https://earthquake.usgs.gov/) in 2025.
+
+<Example name="cluster-basic" />
+
+Groups are HTML buttons with the number of points in their name. Single points are drawn in one layer, which is why they do not take focus. Add a [list](/docs/components/list) when people need to reach each one.
+
+[supercluster](https://github.com/mapbox/supercluster) does the grouping in the browser, for every engine.
+
+## Props
+
+<PropsTable of="MapCluster" />

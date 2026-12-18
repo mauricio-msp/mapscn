@@ -1,0 +1,16 @@
+{
+  "title": "Components",
+  "pages": [
+    "map",
+    "controls",
+    "markers",
+    "popups",
+    "routes",
+    "arcs",
+    "geojson",
+    "dot-map",
+    "rotation",
+    "clusters",
+    "list"
+  ]
+}

@@ -1,0 +1,36 @@
+---
+title: Performance
+description: What loads, when it loads, and how much data each approach handles.
+---
+
+## Sizes
+
+<SizesTable />
+
+The map library is much larger than that, so it stays out of your first bundle. It loads with `import()` when the map is less than 200 pixels away from the screen.
+
+## Moving the map does not render React
+
+Without `viewport`, React does not run at all while the map moves. With `viewport`, updates are grouped, at most one for each frame. Keep that state close to the map, so the rest of your page does not render with it.
+
+## Keep data stable
+
+Lines, areas and clusters compare their data by reference. Create the object outside of the component or with `useMemo`. When the data changes, the layer is updated in place.
+
+## How many items
+
+| Items                         | Use                                                   |
+| ----------------------------- | ----------------------------------------------------- |
+| Up to a few hundred           | `MapMarker`                                           |
+| Thousands that can be grouped | `MapCluster`                                          |
+| Thousands that must all show  | [One layer with `addPoints`](/docs/guides/native-api) |
+
+This layer has every earthquake of magnitude 4.7 or more in 2025:
+
+<Example name="points-layer" />
+
+Leaflet draws points on a canvas without WebGL, so expect it to slow down earlier than the others.
+
+## Many maps on a page
+
+Browsers limit the number of WebGL maps that can live at once, and drop the oldest one. Unmount the maps that are far from the screen. This site keeps at most four.

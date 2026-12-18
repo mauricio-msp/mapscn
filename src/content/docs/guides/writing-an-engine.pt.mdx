@@ -1,0 +1,49 @@
+---
+title: Escrevendo uma Engine
+description: Conecte outra biblioteca de mapa e prove que ela funciona.
+---
+
+Uma engine é uma função que devolve um objeto com um `name` e um método `mount`. Todos os tipos estão em `components/map/engine.ts`.
+
+```ts title="components/map/engines/my-map.ts"
+import type { MapEngine } from '@/components/map/engine'
+
+export function myMap(): MapEngine<NativeMap> {
+  return {
+    name: 'my-map',
+
+    async mount(el, { center, zoom, theme, interactive, basemap, gestures }) {
+      const lib = await import('my-map')
+      const native = new lib.Map(el, { center, zoom })
+
+      return { native, map: createInstance(native) }
+    },
+  }
+}
+```
+
+## Regras
+
+- Carregue a biblioteca com `import()` dentro de `mount`. Nada dela pode estar no primeiro bundle.
+- Lugares são `[lng, lat]`. Converta no adaptador se a biblioteca quiser o contrário.
+- O zoom usa tiles de 512 pixels. Se a biblioteca usa tiles de 256 pixels, o zoom dela é um nível maior, então some um ao escrever e subtraia um ao ler.
+- Todo método `add` devolve um handle com `remove`. Depois de `destroy`, nenhum listener, canvas ou elemento pode sobrar.
+- Coloque todos os overlays no mesmo elemento pai. `Map` ordena eles, para o foco seguir a ordem dos dados.
+- Se a biblioteca não consegue fazer algo opcional, deixe a propriedade de fora. Não escreva um método que lança erro.
+- Mantenha os créditos do fornecedor visíveis e marque com `data-slot="map-attribution"`. `Map` então adiciona o botão que recolhe eles, por isso deixe a marca de fora se o fornecedor não permitir.
+
+## Rode os testes de contrato
+
+Os testes estão no repositório, não nos arquivos instalados. Clone, adicione a sua engine em `tests/contract/engines.ts` e rode:
+
+```bash
+pnpm test:browser
+```
+
+A mesma suíte roda em um navegador real para cada engine. Ela confere a posição dos overlays com tolerância de dois pixels, a viewport, as linhas depois de uma troca de tema, eventos, gestos e limpeza.
+
+## Mesmo componente, qualquer engine
+
+Troque a engine no topo da página. O código deste exemplo continua igual, e isso também precisa valer para a sua engine.
+
+<Example name="cluster-basic" />

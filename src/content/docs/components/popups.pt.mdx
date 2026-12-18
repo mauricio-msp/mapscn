@@ -1,0 +1,24 @@
+---
+title: Popups
+description: Um card preso a qualquer lugar, com uma seta que não sai dele.
+---
+
+## Popup com seta
+
+Adicione `arrow` e o popup aponta para o lugar. Ele abre no lado que tem espaço, desliza pela borda do mapa, e a seta acompanha o lugar o tempo todo. Arraste este mapa para ver a troca de lado.
+
+<Example name="popup-arrow" />
+
+O card é seu: `className` muda tamanho, cor e espaçamento, e a seta usa o mesmo fundo e a mesma borda. Aumente `offset` quando houver um marcador no mesmo lugar, para a seta parar na borda dele. `MarkerPopup` também tem `arrow`, e mede o marcador sozinho.
+
+## Popup em qualquer lugar
+
+Renderize `MapPopup` quando quiser ele aberto, e pare de renderizar em `onClose`. Clique no mapa para mover este aqui.
+
+<Example name="popup-place" />
+
+Quando uma pessoa abre o popup com um botão, adicione `autoFocus`. O foco entra no popup e volta quando ele fecha. Deixe de fora quando o popup abre sozinho.
+
+## Props
+
+<PropsTable of="MapPopup" />

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Map, markers and controls",
+    "passed": true,
+    "size": 6973,
+    "sizeLimit": 8000
+  },
+  {
+    "name": "User location, loaded after permission",
+    "passed": true,
+    "size": 6552,
+    "sizeLimit": 8000
+  },
+  {
+    "name": "MapLibre adapter",
+    "passed": true,
+    "size": 2629,
+    "sizeLimit": 3500
+  },
+  {
+    "name": "Mapbox adapter",
+    "passed": true,
+    "size": 2484,
+    "sizeLimit": 3500
+  },
+  {
+    "name": "Google Maps adapter",
+    "passed": true,
+    "size": 3310,
+    "sizeLimit": 3500
+  },
+  {
+    "name": "Leaflet adapter",
+    "passed": true,
+    "size": 2609,
+    "sizeLimit": 3500
+  }
+]

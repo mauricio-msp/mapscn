@@ -1,0 +1,36 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+
+import type { ExampleName } from '@/lib/examples'
+
+export const liveExamples: Record<ExampleName, LazyExoticComponent<ComponentType>> = {
+  'arc-animated': lazy(() => import('@/registry/examples/arc-animated')),
+  'geojson-zones': lazy(() => import('@/registry/examples/geojson-zones')),
+  'geojson-choropleth': lazy(() => import('@/registry/examples/geojson-choropleth')),
+  'basemap-styles': lazy(() => import('@/registry/examples/basemap-styles')),
+  'basemap-tiles': lazy(() => import('@/registry/examples/basemap-tiles')),
+  'basemap-blank': lazy(() => import('@/registry/examples/basemap-blank')),
+  'spin-basic': lazy(() => import('@/registry/examples/spin-basic')),
+  'map-basic': lazy(() => import('@/registry/examples/map-basic')),
+  'map-controlled': lazy(() => import('@/registry/examples/map-controlled')),
+  'map-blank': lazy(() => import('@/registry/examples/map-blank')),
+  controls: lazy(() => import('@/registry/examples/controls')),
+  'marker-basic': lazy(() => import('@/registry/examples/marker-basic')),
+  'marker-popup': lazy(() => import('@/registry/examples/marker-popup')),
+  'marker-draggable': lazy(() => import('@/registry/examples/marker-draggable')),
+  'popup-place': lazy(() => import('@/registry/examples/popup-place')),
+  'popup-arrow': lazy(() => import('@/registry/examples/popup-arrow')),
+  'list-basic': lazy(() => import('@/registry/examples/list-basic')),
+  'route-basic': lazy(() => import('@/registry/examples/route-basic')),
+  'route-progress': lazy(() => import('@/registry/examples/route-progress')),
+  'route-options': lazy(() => import('@/registry/examples/route-options')),
+  'arc-basic': lazy(() => import('@/registry/examples/arc-basic')),
+  'arc-interactive': lazy(() => import('@/registry/examples/arc-interactive')),
+  'geojson-basic': lazy(() => import('@/registry/examples/geojson-basic')),
+  'geojson-overlay': lazy(() => import('@/registry/examples/geojson-overlay')),
+  'dots-basic': lazy(() => import('@/registry/examples/dots-basic')),
+  'dots-highlight': lazy(() => import('@/registry/examples/dots-highlight')),
+  'dots-globe': lazy(() => import('@/registry/examples/dots-globe')),
+  'cluster-basic': lazy(() => import('@/registry/examples/cluster-basic')),
+  'points-layer': lazy(() => import('@/registry/examples/points-layer')),
+  'native-layer': lazy(() => import('@/registry/examples/native-layer')),
+}

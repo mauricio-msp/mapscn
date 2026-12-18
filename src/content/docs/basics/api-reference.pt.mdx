@@ -1,0 +1,59 @@
+---
+title: Referência da API
+description: Todos os componentes e suas props, gerados a partir dos tipos TypeScript.
+---
+
+## Anatomia
+
+```tsx
+<Map label="Lojas">
+  <MapControls />
+
+  <MapMarker at={[lng, lat]} label="Loja">
+    <MarkerContent />
+    <MarkerLabel />
+    <MarkerTooltip />
+    <MarkerPopup />
+  </MapMarker>
+
+  <MapPopup at={[lng, lat]} label="Lugar" />
+
+  <MapRoute path={path} />
+  <RouteProgress path={path} progress={0.5} />
+  <RouteMarker path={path} progress={0.5} />
+
+  <MapArc from={[lng, lat]} to={[lng, lat]} />
+  <MapGeoJSON data={areas} />
+  <MapDots data={areas} />
+  <MapCluster items={items} />
+  <MapList label="Lojas" items={items} />
+</Map>
+```
+
+As cores aceitam o nome de uma variável CSS, como `--primary`, ou qualquer cor CSS.
+
+## Hooks
+
+### useMap
+
+Devolve o mapa atual, ou `null` enquanto a engine carrega. Os métodos são os mesmos em toda engine.
+
+```tsx
+const map = useMap()
+
+map?.setViewport({ center: [-9.14, 38.72], zoom: 12 }, { animate: true })
+```
+
+### useNativeMap
+
+Devolve o objeto de mapa da biblioteca, ou `null` quando outra engine está ativa. Veja [API Nativa](/docs/guides/native-api).
+
+## Componentes
+
+<AllProps />
+
+## Veja as props em ação
+
+Um mapa que informa a própria posição, com `viewport` e `onViewportChange`.
+
+<Example name="map-controlled" />

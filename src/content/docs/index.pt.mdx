@@ -1,0 +1,32 @@
+---
+title: Introdução
+description: Componentes de mapa para React que você copia para o seu projeto. Uma só API funciona com MapLibre, Mapbox, Google Maps e Leaflet.
+---
+
+A maioria dos componentes de mapa é presa a uma biblioteca. Quando o preço, a licença ou os dados deixam de servir, você reescreve a tela inteira.
+
+Aqui os componentes só conhecem um contrato pequeno. Cada biblioteca de mapa implementa esse contrato em um arquivo, chamado engine. Para mudar de biblioteca você troca uma linha, e todo marcador, popup, rota e cluster continua como está.
+
+<Example name="route-basic" />
+
+## Como funciona
+
+- **O código é seu.** A CLI do shadcn copia os componentes para o seu projeto. Não há pacote para esperar.
+- **Um contrato.** Os componentes chamam `addLine` ou `addOverlay`, nunca `maplibregl` ou `google.maps`.
+- **Marcação própria.** Marcadores, popups e controles são HTML com os seus tokens do Tailwind, então têm a mesma aparência em toda engine.
+- **O que falta fica visível.** Uma engine que não gira não tem botão de bússola. Nada finge funcionar.
+
+## Qual engine usar
+
+| Se você precisa de                                        | Use         |
+| --------------------------------------------------------- | ----------- |
+| Começo gratuito, mapas vetoriais, globo, estilos próprios | MapLibre    |
+| Estilos, Studio ou dados do Mapbox                        | Mapbox      |
+| Lugares, Street View ou rotas do Google no mesmo mapa     | Google Maps |
+| Biblioteca leve, tiles raster ou aparelhos sem WebGL      | Leaflet     |
+
+MapLibre é o padrão neste site. A [página de engines](/docs/basics/engines) compara recursos, chaves e termos.
+
+## O que fica de fora
+
+Não há desenho de formas, geocodificação nem cálculo de rotas. Traga os dados do serviço que preferir, e os componentes desenham.

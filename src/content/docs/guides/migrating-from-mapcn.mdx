@@ -1,0 +1,51 @@
+---
+title: Migrating from mapcn
+description: Equivalent components and props.
+---
+
+[mapcn](https://www.mapcn.dev/) has a similar set of components, made for MapLibre. The names are mostly the same here. The biggest change is that props no longer use MapLibre types, because they must work in four engines.
+
+## Components
+
+| mapcn                                                          | Here                                        |
+| -------------------------------------------------------------- | ------------------------------------------- |
+| `Map`                                                          | `Map`, with a required `label`              |
+| `MapControls`                                                  | `MapControls`                               |
+| `MapMarker`                                                    | `MapMarker`                                 |
+| `MarkerContent`, `MarkerLabel`, `MarkerPopup`, `MarkerTooltip` | Same names                                  |
+| `MapPopup`                                                     | `MapPopup`, with a required `label`         |
+| `MapRoute`, `RouteProgress`, `RouteMarker`                     | Same names, as siblings instead of children |
+| `MapArc`                                                       | `MapArc`, one for each connection           |
+| `MapGeoJSON`                                                   | `MapGeoJSON`                                |
+| `MapDots`                                                      | `MapDots`                                   |
+| `MapClusterLayer`                                              | `MapCluster`                                |
+| No equivalent                                                  | `MapList`                                   |
+
+## Props
+
+| Where           | mapcn                                                     | Here                                          |
+| --------------- | --------------------------------------------------------- | --------------------------------------------- |
+| Map             | `styles`                                                  | Options of the engine in `lib/map-engine.ts`  |
+| Map             | MapLibre options, such as `pitch`                         | `useMap()` and `useNativeMap()`               |
+| Controls        | `showZoom`, `showCompass`, `showLocate`, `showFullscreen` | `zoom`, `compass`, `locate`, `fullscreen`     |
+| Markers, popups | `longitude`, `latitude`                                   | `at={[lng, lat]}`                             |
+| Marker label    | `position`                                                | `side`                                        |
+| Marker drag     | `onDragEnd({ lng, lat })`                                 | `onDragEnd([lng, lat])`                       |
+| Routes          | `coordinates`, `dashArray`                                | `path`, `dash`                                |
+| Routes          | `active`                                                  | `front`                                       |
+| Route marker    | `at`                                                      | `progress`, from 0 to 1                       |
+| Arcs            | `data` with a list                                        | `from` and `to` in each `MapArc`              |
+| Arcs, areas     | `paint`, `fillPaint`, `linePaint`                         | `color`, `width`, `fill`, `stroke` and others |
+| Clusters        | `data`, `clusterRadius`, `clusterMaxZoom`                 | `items`, `radius`, `maxZoom`                  |
+
+A marker with a popup looks like this after the change:
+
+<Example name="marker-popup" />
+
+## Steps
+
+1. Install a `setup` item. It writes to `components/map`, so both can live together.
+2. Change the imports of one screen from `@/components/ui/map` to the new files.
+3. Add `label` to each `Map`. TypeScript shows where it is missing.
+4. Code that used the MapLibre object from `useMap` moves to `useNativeMap`.
+5. Remove the old file when no screen uses it.

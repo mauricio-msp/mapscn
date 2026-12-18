@@ -1,0 +1,24 @@
+---
+title: Popups
+description: A card attached to any place, with an arrow that stays on it.
+---
+
+## Popup with an arrow
+
+Add `arrow` and the popup points at its place. It opens on the side that has room, slides along the edge of the map, and the arrow follows the place the whole time. Drag this map to see it change sides.
+
+<Example name="popup-arrow" />
+
+The card is yours: `className` changes its size, color and spacing, and the arrow takes the same background and border. Raise `offset` when there is a marker on the same place, so the arrow stops at its edge. `MarkerPopup` has `arrow` too, and measures the marker by itself.
+
+## Popup on any place
+
+Render `MapPopup` when you want it open, and stop rendering it in `onClose`. Click the map to move this one.
+
+<Example name="popup-place" />
+
+When a person opens the popup with a button, add `autoFocus`. Focus moves into the popup and returns when it closes. Leave it out when the popup opens on its own.
+
+## Props
+
+<PropsTable of="MapPopup" />

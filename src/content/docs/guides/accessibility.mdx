@@ -1,0 +1,32 @@
+---
+title: Accessibility
+description: What the components do, and what only you can do.
+---
+
+The target is WCAG 2.2 AA. These behaviors have tests that run in a real browser with MapLibre and Leaflet. Automated tests do not replace people with disabilities using your page.
+
+## What you get
+
+- The map is a region with the name you give in `label`.
+- Arrow keys move the map, and `+` and `-` zoom it. Tab always leaves the map.
+- On a touch screen one finger scrolls the page, and the map says that it needs two. With a mouse the wheel zooms the map, unless you set `gestures="cooperative"`.
+- Markers with an action are buttons. Focus follows the order of your data, and a marker outside of the view is brought in.
+- Popups open with a click, Enter or Space. Escape closes them and returns focus.
+- A draggable marker also moves with the arrow keys, or with two clicks.
+- With reduced motion, the map moves without animation.
+- Map controls are at least 36 pixels.
+
+## What is up to you
+
+- **Write useful names.** "Map" says nothing. "Stores in Lisbon" does.
+- **Add a list.** Lines, areas, points and clusters do not exist for a screen reader. [MapList](/docs/components/list) shows the same items as text.
+- **Do not depend on color.** Add text, shape or thickness. The [route example](/docs/components/routes) uses width and radio buttons.
+- **Repeat pointer actions.** Clicking a line or an area only works with a pointer. Offer the same action in a button.
+- **Pause what moves.** Anything that moves by itself for more than five seconds needs a pause button.
+- **Check contrast in both themes.** Lines and areas sit on a basemap that you choose.
+
+## Try it with the keyboard
+
+Press Tab to reach the marker, Enter to open it and Escape to close it. Focus the map itself to move it with the arrow keys.
+
+<Example name="marker-popup" />

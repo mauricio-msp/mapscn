@@ -1,0 +1,56 @@
+---
+title: Engines
+description: O que cada biblioteca de mapa faz, quanto custa e o que os termos exigem.
+---
+
+## Suporte
+
+"Ainda não testado" significa que o adaptador foi escrito com base nos tipos e na documentação da biblioteca, mas os testes não rodaram com uma chave real.
+
+<MatrixTable />
+
+## MapLibre
+
+Código aberto, com licença BSD e sem chave. O mapa base padrão é o [OpenFreeMap](https://openfreemap.org/), gratuito e sem limite de requisições, inclusive para uso comercial. Ele não garante disponibilidade e pode parar sem aviso, então leia [Mapas base](/docs/guides/basemaps) antes do lançamento.
+
+<EngineFile id="maplibre" />
+
+## Mapbox
+
+A versão 2 e as seguintes exigem uma conta ativa do Mapbox, como diz a [licença](https://github.com/mapbox/mapbox-gl-js/blob/main/LICENSE.txt). Você paga por carregamento: toda vez que um mapa é criado. Confira a cota gratuita na [página de preços](https://www.mapbox.com/pricing). Os [créditos e o logo](https://docs.mapbox.com/help/dive-deeper/attribution/) precisam ficar visíveis.
+
+<EngineFile id="mapbox" />
+
+## Google Maps
+
+Precisa de chave. Você paga por carregamento acima de uma cota mensal gratuita, que está na [tabela de preços](https://developers.google.com/maps/billing-and-pricing/pricing). Para testar sem conta de cobrança, essa página oferece uma Maps Demo Key.
+
+O Google não tem método para destruir um mapa. O adaptador remove tudo o que adicionou, mas o SDK mantém alguns listeners na página.
+
+<EngineFile id="google" />
+
+<Warning>
+  Resultados de serviços do Google, como rotas da Directions API, não podem aparecer em um mapa de
+  outro fornecedor. Os [termos do
+  serviço](https://cloud.google.com/maps-platform/terms/maps-service-terms) dizem isso. Se as suas
+  rotas vêm do Google, continue na engine do Google.
+</Warning>
+
+## Leaflet
+
+Código aberto, com licença BSD e sem chave. Desenha tiles raster sem WebGL. Não tem rotação nem globo. Os tiles padrão vêm do OpenStreetMap, e a [política de uso](https://operations.osmfoundation.org/policies/tiles/) deles não permite uso intenso.
+
+<EngineFile id="leaflet" />
+
+## Chaves no navegador
+
+Toda chave usada por um mapa é pública. Restrinja por domínio:
+
+- Mapbox: restrições de URL, na [página de tokens de acesso](https://account.mapbox.com/access-tokens/).
+- Google: restrições de site, na [página de credenciais](https://console.cloud.google.com/google/maps-apis/credentials). Limite também a chave à Maps JavaScript API.
+
+## Compare
+
+Troque a engine no topo da página e veja o mesmo mapa em cada uma.
+
+<Example name="map-basic" />

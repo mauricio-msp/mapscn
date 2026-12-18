@@ -1,0 +1,37 @@
+---
+title: Map
+description: Loads the engine, follows your theme and gives the other components a place to draw.
+---
+
+<Warning>
+  The `map` item reads `lib/map-engine.ts`. Start with a `setup` item, as the [installation
+  page](/docs/basics/installation) shows, so that file exists.
+</Warning>
+
+## Basic map
+
+`label` is required. Screen readers announce it as the name of the region. The map fills its box, so set the height with `className`.
+
+<Example name="map-basic" />
+
+## Controlled viewport
+
+Pass `viewport` and `onViewportChange` to keep center and zoom in your state. The callback runs at most once per frame. While someone moves the map, the map leads and your state follows.
+
+<Example name="map-controlled" />
+
+Use `center` and `zoom` when you only need a starting point. The map then moves without rendering React again.
+
+## No basemap
+
+`blank` removes the streets and keeps your data. It also makes no tile requests.
+
+<Example name="map-blank" />
+
+## Gestures
+
+With a mouse, the wheel zooms the map. On a touch screen, one finger scrolls the page and two fingers move the map, so nobody gets stuck on a phone. Set `gestures="greedy"` on a screen that is only a map, or `gestures="cooperative"` in a long page, where zooming with the wheel then needs Ctrl or Cmd.
+
+## Props
+
+<PropsTable of="Map" />

@@ -1,0 +1,13 @@
+{
+  "title": "Guides",
+  "pages": [
+    "styling",
+    "basemaps",
+    "accessibility",
+    "performance",
+    "native-api",
+    "writing-an-engine",
+    "migrating-from-mapcn",
+    "web-worker"
+  ]
+}

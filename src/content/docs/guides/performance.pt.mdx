@@ -1,0 +1,36 @@
+---
+title: Performance
+description: O que carrega, quando carrega e quantos dados cada abordagem aguenta.
+---
+
+## Tamanhos
+
+<SizesTable />
+
+A biblioteca de mapa é muito maior que isso, então fica fora do seu primeiro bundle. Ela carrega com `import()` quando o mapa está a menos de 200 pixels da tela.
+
+## Mover o mapa não renderiza o React
+
+Sem `viewport`, o React nem roda enquanto o mapa se move. Com `viewport`, as atualizações são agrupadas, no máximo uma por frame. Mantenha esse estado perto do mapa, para o resto da página não renderizar junto.
+
+## Mantenha os dados estáveis
+
+Linhas, áreas e clusters comparam os dados por referência. Crie o objeto fora do componente ou com `useMemo`. Quando os dados mudam, a camada é atualizada no lugar.
+
+## Quantos itens
+
+| Itens                                | Use                                                   |
+| ------------------------------------ | ----------------------------------------------------- |
+| Até algumas centenas                 | `MapMarker`                                           |
+| Milhares que podem ser agrupados     | `MapCluster`                                          |
+| Milhares que precisam todos aparecer | [Uma camada com `addPoints`](/docs/guides/native-api) |
+
+Esta camada tem todos os terremotos de magnitude 4,7 ou mais em 2025:
+
+<Example name="points-layer" />
+
+O Leaflet desenha pontos em um canvas sem WebGL, então espere que ele fique lento antes dos outros.
+
+## Muitos mapas em uma página
+
+Navegadores limitam a quantidade de mapas WebGL vivos ao mesmo tempo e derrubam o mais antigo. Desmonte os mapas que estão longe da tela. Este site mantém no máximo quatro.

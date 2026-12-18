@@ -1,0 +1,62 @@
+---
+title: Installation
+description: Add the registry once, then install an engine with one command.
+---
+
+You need a React project with Tailwind CSS v4 and shadcn/ui. If you do not have shadcn/ui yet, start with this:
+
+<ShadcnInit />
+
+## Add the registry
+
+This writes the address of the registry in your `components.json`. You do it once.
+
+<RegistryAdd />
+
+## Install an engine
+
+Choose the engine to see its packages, its keys and what is left to do. The choice also changes the maps of this site.
+
+<EngineSetup />
+
+## Show a map
+
+Give the map a height, because it fills the box you put it in.
+
+```tsx title="app/page.tsx"
+import { Map } from '@/components/map/map'
+import { MapControls } from '@/components/map/map-controls'
+
+export default function Page() {
+  return (
+    <Map label="Lisbon" center={[-9.14, 38.72]} zoom={11} className="h-96">
+      <MapControls />
+    </Map>
+  )
+}
+```
+
+Coordinates are always longitude first, then latitude.
+
+## Change the engine later
+
+Install only the adapter, then edit `lib/map-engine.ts`.
+
+<Install item="engine-leaflet" />
+
+<EngineFile id="leaflet" />
+
+<Warning>
+  Do not install a second `setup` item to change engines. It replaces `lib/map-engine.ts` and your
+  options in it. The `engine` items never touch that file.
+</Warning>
+
+## Outside of Next.js
+
+The `setup-mapbox` and `setup-google` items read `process.env.NEXT_PUBLIC_*`. In Vite, change those lines to `import.meta.env.VITE_*`. MapLibre also needs its worker file there, see [Web Worker](/docs/guides/web-worker).
+
+## The result
+
+This is what you should see. Open the code to copy it.
+
+<Example name="map-basic" />
