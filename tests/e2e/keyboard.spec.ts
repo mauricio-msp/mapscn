@@ -31,6 +31,17 @@ for (const { name, ...viewport } of VIEWPORTS) {
 
       if (path === '/') await ready(page, 'maplibre')
 
+      if (path === '/blocks/store-locator') {
+        const preview = page.locator('iframe')
+        await preview.scrollIntoViewIfNeeded()
+
+        const frame = preview.contentFrame()
+        await expect(frame.locator('[data-slot=map][data-engine=maplibre]')).toBeVisible()
+        await expect(frame.locator('[data-slot=map-loading]')).toHaveCount(0)
+
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      }
+
       const stops: Stop[] = []
 
       for (let step = 0; step < 300; step++) {
