@@ -29,11 +29,19 @@ export default function OpenGraphImage() {
             <stop offset="0.6" stopColor="#FB7185" />
             <stop offset="1" stopColor="#FDE047" />
           </linearGradient>
+
+          <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="162" y1="25" x2="158" y2="48">
+            <stop offset="0.15" stopColor="#D946EF" />
+            <stop offset="0.6" stopColor="#FB7185" />
+            <stop offset="1" stopColor="#FDE047" />
+          </linearGradient>
         </defs>
 
         <path transform="matrix(-1 0 0 1 64 -9)" d={logoPaths.half} fill="url(#pin)" />
         <path d={logoPaths.half} fill="url(#pin)" />
-        <path d={logoPaths.word} fill="#F4F4F2" />
+        <path d={logoPaths.map} fill="#F4F4F2" />
+        <path d={logoPaths.s} fill="url(#s)" />
+        <path d={logoPaths.cn} fill="#F4F4F2" />
       </svg>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>

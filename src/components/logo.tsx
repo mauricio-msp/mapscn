@@ -82,7 +82,10 @@ export function Logo({ className, ...props }: LogoProps) {
       <MarkSvg className="size-[1.4em]" />
 
       <span className="font-logo leading-none font-bold tracking-tighter">
-        map<span className="logo-word">s</span>
+        map
+        <span className="logo-word -mr-[0.05em] bg-linear-[187deg,var(--logo-from)_30%,var(--logo-mid)_55%,var(--logo-to)_80%] bg-clip-text pr-[0.05em] text-transparent">
+          s
+        </span>
         <span className="font-normal">cn</span>
       </span>
     </span>
