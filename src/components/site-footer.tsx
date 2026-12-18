@@ -56,7 +56,7 @@ export async function SiteFooter() {
       <div className="mx-auto max-w-[88rem] px-4 py-12 sm:px-8 md:py-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4 lg:grid-cols-6">
           <div className="col-span-full lg:col-span-2">
-            <HomeLink animate="none" />
+            <HomeLink />
 
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {t(site.description)}

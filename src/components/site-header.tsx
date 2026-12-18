@@ -23,7 +23,7 @@ export async function SiteHeader() {
             <Link
               key={href}
               href={href}
-              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {t(label)}
             </Link>

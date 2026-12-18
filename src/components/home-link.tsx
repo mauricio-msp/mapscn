@@ -1,16 +1,11 @@
 'use client'
 
-import { Logo, type LogoProps } from '@/components/logo'
+import { Logo } from '@/components/logo'
 import { site } from '@/lib/site'
 import { Link } from '@/components/link'
 import { useTranslate } from '@/components/locale-provider'
 
-interface HomeLinkProps {
-  animate?: LogoProps['animate']
-  onClick?: () => void
-}
-
-export function HomeLink({ animate, onClick }: HomeLinkProps) {
+export function HomeLink({ onClick }: { onClick?: () => void }) {
   const t = useTranslate()
 
   return (
@@ -20,7 +15,7 @@ export function HomeLink({ animate, onClick }: HomeLinkProps) {
       onClick={onClick}
       className="inline-flex rounded-md"
     >
-      <Logo animate={animate} />
+      <Logo />
     </Link>
   )
 }

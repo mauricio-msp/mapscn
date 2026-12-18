@@ -50,7 +50,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
                   key={href}
                   href={href}
                   onClick={close}
-                  className="rounded-md px-2 py-1.5 font-medium hover:bg-accent hover:text-accent-foreground"
+                  className="rounded-md px-2 py-1.5 font-medium hover:bg-muted"
                 >
                   {t(label)}
                 </Link>

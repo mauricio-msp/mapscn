@@ -5,7 +5,7 @@ import { useId, useState, type AnimationEvent, type CSSProperties } from 'react'
 import { logoPaths } from '@/lib/logo-paths'
 import { cn } from '@/lib/utils'
 
-export interface LogoProps {
+interface LogoProps {
   animate?: 'once' | 'loop' | 'none'
   paused?: boolean
   className?: string

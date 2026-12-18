@@ -29,7 +29,7 @@ export function DocsNav({ groups, onNavigate }: DocsNavProps) {
                   href={page.url}
                   aria-current={barePath(page.url) === pathname ? 'page' : undefined}
                   onClick={onNavigate}
-                  className="block rounded-md px-2 py-1.5 text-muted-foreground transition-colors -outline-offset-2 hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-accent-foreground"
+                  className="block rounded-md px-2 py-1.5 text-muted-foreground transition-colors -outline-offset-2 hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                 >
                   {page.title}
                 </Link>
